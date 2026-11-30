@@ -250,7 +250,6 @@ a {
 }
 /* melting photo drift in the hero's empty right side — absolutely
    positioned so it never affects layout; text stacks above it */
-/* width/max here must match PANEL_VW / PANEL_MAX in HeroDrift.jsx */
 .hero-drift {
   position: absolute;
   top: 50%;

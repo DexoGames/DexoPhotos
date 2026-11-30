@@ -1,15 +1,19 @@
+import { useRef } from 'react';
 import { SITE } from '../config.js';
 import HeroDrift from './HeroDrift.jsx';
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const titleRef = useRef(null);
+
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="top" ref={heroRef}>
       <div className="hero-frame" aria-hidden="true">
         <span className="hero-corner tl" />
         <span className="hero-corner br" />
       </div>
 
-      <HeroDrift />
+      <HeroDrift heroRef={heroRef} titleRef={titleRef} />
 
       <p className="hero-kicker mono">
         PHOTOGRAPHY —{' '}
@@ -18,7 +22,7 @@ export default function Hero() {
         </a>
       </p>
 
-      <h1 className="hero-title ca">
+      <h1 className="hero-title ca" ref={titleRef}>
         DEXTER
         <br />
         SMITH

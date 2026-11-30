@@ -19,6 +19,9 @@ import { texture } from '../lib/img.js';
  */
 
 const PICKS = (featured.length >= 2 ? featured : photosData).slice(0, 6);
+const MIN_HERO_WIDTH = 960;
+const MIN_PANEL_WIDTH = 280;
+const TITLE_GAP = 24;
 const HOLD_S = 4.5; // seconds each photo holds before crossfading
 const FADE_S = 1.6; // crossfade duration
 
@@ -152,44 +155,39 @@ void main() {
   return { vertex, fragment };
 }
 
-export default function HeroDrift() {
+export default function HeroDrift({ heroRef, titleRef }) {
   const wrapRef = useRef(null);
   const planeElRef = useRef(null);
-  const [enabled, setEnabled] = useState(false);
+  const [availableWidth, setAvailableWidth] = useState(0);
   const [failed, setFailed] = useState(false);
+  const enabled = availableWidth > 0;
 
-  // Only show the panel when it actually fits to the right of the name with a
-  // clear gap — otherwise disable it entirely (no overlap on smaller screens).
-  // PANEL_VW / PANEL_MAX must match the .hero-drift width in index.css.
   useEffect(() => {
-    const PANEL_VW = 0.5;
-    const PANEL_MAX = 760;
-    const GAP = -120;
-    const check = () => {
-      const w = window.innerWidth;
-      if (w < 1000) {
-        setEnabled(false);
-        return;
-      }
-      const title = document.querySelector('.hero-title');
-      const titleRight = title ? title.getBoundingClientRect().right : 0;
-      const panelLeft = w - Math.min(PANEL_VW * w, PANEL_MAX);
-      setEnabled(panelLeft > titleRight + GAP);
+    const hero = heroRef.current;
+    const title = titleRef.current;
+
+    const measureSpace = () => {
+      const heroBounds = hero.getBoundingClientRect();
+      const room = heroBounds.right - title.getBoundingClientRect().right - TITLE_GAP;
+      setAvailableWidth(heroBounds.width >= MIN_HERO_WIDTH && room >= MIN_PANEL_WIDTH ? room : 0);
     };
-    check();
-    window.addEventListener('resize', check);
-    // recheck once fonts load, since that changes the name's width
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
+
+    // Observe the title as well so font swaps can resize the panel.
+    const observer = new ResizeObserver(measureSpace);
+    observer.observe(hero);
+    observer.observe(title);
+    return () => observer.disconnect();
+  }, [heroRef, titleRef]);
 
   useEffect(() => {
     if (!enabled || failed || PICKS.length < 2) return;
 
+    const wrap = wrapRef.current;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const curtains = new Curtains({
-      container: wrapRef.current,
+      container: wrap,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      autoResize: false,
       watchScroll: false,
       premultipliedAlpha: false,
     });
@@ -206,18 +204,16 @@ export default function HeroDrift() {
         from: { name: 'uFrom', type: '1i', value: 0 },
         to: { name: 'uTo', type: '1i', value: 1 },
         alpha: { name: 'uAlpha', type: '1f', value: 0 },
-        aspect: { name: 'uAspect', type: '1f', value: 1 },
+        aspect: { name: 'uAspect', type: '1f', value: wrap.clientWidth / wrap.clientHeight },
       },
     });
     plane.onError(() => setFailed(true));
 
-    const setAspect = () => {
-      const el = wrapRef.current;
-      if (el && el.clientHeight) plane.uniforms.aspect.value = el.clientWidth / el.clientHeight;
-    };
-    setAspect();
-    const ro = new ResizeObserver(setAspect);
-    ro.observe(wrapRef.current);
+    const observer = new ResizeObserver(() => {
+      plane.uniforms.aspect.value = wrap.clientWidth / wrap.clientHeight;
+      curtains.resize();
+    });
+    observer.observe(wrap);
 
     let loaded = 0;
     let ready = false;
@@ -254,7 +250,7 @@ export default function HeroDrift() {
 
     return () => {
       clearTimeout(readyTimer);
-      ro.disconnect();
+      observer.disconnect();
       curtains.dispose();
     };
   }, [enabled, failed]);
@@ -262,7 +258,7 @@ export default function HeroDrift() {
   if (!enabled || failed || PICKS.length < 2) return null;
 
   return (
-    <div className="hero-drift" ref={wrapRef} aria-hidden="true">
+    <div className="hero-drift" ref={wrapRef} style={{ maxWidth: availableWidth }} aria-hidden="true">
       <div className="hero-drift-plane" ref={planeElRef}>
         {PICKS.map((p, i) => (
           <img key={p.id} src={texture(p)} data-sampler={`uTex${i}`} crossOrigin="anonymous" alt="" />

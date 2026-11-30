@@ -1,5 +1,38 @@
 [
   {
+    "id": "live-music/dsc05670",
+    "category": "live-music",
+    "takenAt": "2026-11-16T15:40:21.000Z",
+    "width": 6000,
+    "height": 4000,
+    "base": "/photos/live-music/dsc05670",
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdACFsFrZYFm41eep75AAA/uQGX+uOr64VfR/4c6I+9xj6/OiJOnmHrXzaEL6SbuGZqWk69WZm4fErbAWETKVm76wjn8apML96F0zkMAAA",
+    "srcHash": "ab9b661a0981cbd5",
+    "pipelineVersion": 3
+  },
+  {
+    "id": "live-music/dsc05610",
+    "category": "live-music",
+    "takenAt": "2026-10-30T21:44:31.000Z",
+    "width": 6000,
+    "height": 4000,
+    "base": "/photos/live-music/dsc05610",
+    "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JaAC7IExDMkyKLmKT07SLnpxwppAA/tzhB9KdMfd1OR9uJoZL8T7Q8w0gLYabAwh+Zsad+F5Rf0+zW5XIf3vxGB2PBkiZ2KEe4BAmSxgT3FG80FkuV3emJIEtBEtOraAVBTgA",
+    "srcHash": "5f513deb442cc1c3",
+    "pipelineVersion": 3
+  },
+  {
+    "id": "live-music/dsc05592",
+    "category": "live-music",
+    "takenAt": "2026-10-30T21:41:56.000Z",
+    "width": 3972,
+    "height": 2979,
+    "base": "/photos/live-music/dsc05592",
+    "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBgCdASoYABIAPu1gq1AppKOisBgIATAdiWgAuy6AXc7FUAuHShcAGQdEjoDqkNPyt7rvMm/gigAA/vF6SoAZfZL/zCbchvn+EwpONWeEyQhyBxaz3YrQ7xmotzznIQjhs09NVPTp5E899wQcsfOoj7TThrZCHwPMUr0j3HKLIwAh9as/kGlLjFL8l492AV1UluW1ea5iegLVEB5gwAAA",
+    "srcHash": "b3a488aaa6abe796",
+    "pipelineVersion": 3
+  },
+  {
     "id": "live-music/dsc05289",
     "category": "live-music",
     "takenAt": "2026-10-22T22:14:39.000Z",
