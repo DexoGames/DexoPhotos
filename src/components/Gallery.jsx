@@ -37,7 +37,7 @@ function ThumbSources({ photo }) {
   );
 }
 
-function PhotoCard({ photo, index, span, showCategory, onOpen }) {
+function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
   // The first row is above the fold on every breakpoint: load it eagerly and
   // at high priority so the largest contentful paint isn't waiting behind the
   // lazy-loading pass.
@@ -104,17 +104,19 @@ function PhotoCard({ photo, index, span, showCategory, onOpen }) {
           )}
         </div>
       </button>
-      <figcaption className="card-cap">
-        <div className="card-line">
-          <span className="card-idx mono">{String(index + 1).padStart(3, '0')}</span>
-          <time className="card-date mono" dateTime={photo.takenAt}>
-            {fmtDate(photo.takenAt)} — {fmtTime(photo.takenAt)}
-          </time>
-          {showCategory && (
-            <span className="card-cat mono">{CATEGORY_LABELS[photo.category]}</span>
-          )}
-        </div>
-      </figcaption>
+      {showCaption && (
+        <figcaption className="card-cap">
+          <div className="card-line">
+            <span className="card-idx mono">{String(index + 1).padStart(3, '0')}</span>
+            <time className="card-date mono" dateTime={photo.takenAt}>
+              {fmtDate(photo.takenAt)} — {fmtTime(photo.takenAt)}
+            </time>
+            {showCategory && (
+              <span className="card-cat mono">{CATEGORY_LABELS[photo.category]}</span>
+            )}
+          </div>
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -128,8 +130,8 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
     if (!el) return;
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth;
-      const cols = w >= 1024 ? 4 : w >= 640 ? 3 : 1;
-      const gap = w >= 640 ? 24 : 16;
+      const cols = w >= 1024 ? 4 : w >= 640 ? 3 : 2;
+      const gap = cols === 2 ? 12 : 24;
       setLayout({ cols, gap, colW: (w - gap * (cols - 1)) / cols });
     });
     ro.observe(el);
@@ -155,9 +157,11 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
     return () => io.disconnect();
   }, [photos, layout.cols]);
 
+  const showCaption = layout.cols > 2;
+  const bottomSpace = showCaption ? CAPTION_H : layout.gap;
   const spanFor = (p) => {
     const imgH = layout.colW * (p.height / p.width);
-    return Math.max(1, Math.ceil((imgH + CAPTION_H) / ROW_UNIT));
+    return Math.max(1, Math.ceil((imgH + bottomSpace) / ROW_UNIT));
   };
 
   const counts = Object.fromEntries(
@@ -197,7 +201,7 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
           ref={gridRef}
           className="grid"
           style={{
-            gridTemplateColumns: `repeat(${layout.cols}, 1fr)`,
+            gridTemplateColumns: `repeat(${layout.cols}, minmax(0, 1fr))`,
             gridAutoRows: `${ROW_UNIT}px`,
             columnGap: `${layout.gap}px`,
           }}
@@ -208,6 +212,7 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
               photo={p}
               index={i}
               span={spanFor(p)}
+              showCaption={showCaption}
               showCategory={cat === 'all'}
               onOpen={onOpen}
             />
