@@ -17,6 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Camera dates carry no timezone, so read them as UK time (the build
+      # server's own clock is UTC). Matches src/lib/format.js.
+      TZ: Europe/London
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

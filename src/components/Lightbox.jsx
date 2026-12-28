@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { CATEGORY_LABELS } from '../config.js';
 import { fmtDate, fmtTime } from '../lib/format.js';
 import { large, preload } from '../lib/img.js';
@@ -6,24 +6,52 @@ import CAImage from './CAImage.jsx';
 
 export default function Lightbox({ photos, index, setIndex, onClose }) {
   const photo = photos[index];
+  const dialogRef = useRef(null);
 
   const step = useCallback(
     (dir) => setIndex((i) => (i + dir + photos.length) % photos.length),
     [photos.length, setIndex]
   );
 
+  // Stop the page scrolling behind the photo. This has to go on <html>: it sets
+  // its own overflow-x, so browsers ignore overflow on <body>. The padding
+  // stands in for the scrollbar, so the grid doesn't shift.
+  useEffect(() => {
+    const root = document.documentElement;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    document.body.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      root.style.overflow = '';
+      document.body.style.paddingRight = '';
+    };
+  }, []);
+
+  // Move keyboard focus into the lightbox, and back to the photo on close. The
+  // outline only comes back if the photo was opened from the keyboard.
+  useEffect(() => {
+    const opener = document.activeElement;
+    const focusVisible = !!opener?.matches(':focus-visible');
+    dialogRef.current?.focus({ preventScroll: true });
+    return () => opener?.focus({ preventScroll: true, focusVisible });
+  }, []);
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') step(1);
       if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'Tab') {
+        // Loop through the lightbox's own buttons, not the page behind it.
+        const buttons = [...dialogRef.current.querySelectorAll('button')];
+        const at = buttons.indexOf(document.activeElement);
+        const next = e.shiftKey ? (at <= 0 ? buttons.length : at) - 1 : (at + 1) % buttons.length;
+        e.preventDefault();
+        buttons[next].focus();
+      }
     };
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [onClose, step]);
 
   // Preload neighbours for snappy arrows, behind the photo being viewed.
@@ -39,6 +67,8 @@ export default function Lightbox({ photos, index, setIndex, onClose }) {
   return (
     <div
       className="lb"
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={`${CATEGORY_LABELS[photo.category]} photo, taken ${fmtDate(photo.takenAt)}`}
