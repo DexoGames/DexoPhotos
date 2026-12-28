@@ -264,17 +264,6 @@
     "pipelineVersion": 3
   },
   {
-    "id": "live-music/dsc05610",
-    "category": "live-music",
-    "takenAt": "2026-10-30T21:44:31.000Z",
-    "width": 6000,
-    "height": 4000,
-    "base": "/photos/live-music/dsc05610",
-    "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JaAC7IExDMkyKLmKT07SLnpxwppAA/tzhB9KdMfd1OR9uJoZL8T7Q8w0gLYabAwh+Zsad+F5Rf0+zW5XIf3vxGB2PBkiZ2KEe4BAmSxgT3FG80FkuV3emJIEtBEtOraAVBTgA",
-    "srcHash": "5f513deb442cc1c3",
-    "pipelineVersion": 3
-  },
-  {
     "id": "live-music/dsc05592",
     "category": "live-music",
     "takenAt": "2026-10-30T21:41:56.000Z",

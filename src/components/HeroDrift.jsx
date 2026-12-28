@@ -19,8 +19,10 @@ import { formatReady, texture } from '../lib/img.js';
  * something.
  */
 
+// Every WebGL device can hold at least 8 photos at once; some can't do more.
+const MAX_PICKS = 8;
 // vite.config.js preloads the first pick: keep the two in step
-const PICKS = (featured.length >= 2 ? featured : photosData).slice(0, 6);
+const PICKS = (featured.length >= 2 ? featured : photosData).slice(0, MAX_PICKS);
 const MIN_HERO_WIDTH = 960;
 const MIN_PANEL_WIDTH = 280;
 const TITLE_GAP = 24;
