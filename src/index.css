@@ -471,26 +471,23 @@ a {
 .card-split--c {
   filter: url(#chan-c);
 }
-.card-btn:hover .card-split--r,
-.card-btn:focus-visible .card-split--r {
+.card-btn--split .card-split--r {
   opacity: 0.9;
   transform: translateX(7px);
 }
-.card-btn:hover .card-split--c,
-.card-btn:focus-visible .card-split--c {
+.card-btn--split .card-split--c {
   opacity: 0.9;
   transform: translateX(-7px);
 }
-/* The split layers are only mounted on first hover/focus, so give them a
+/* The split layers are only mounted on first hover, so give them a
    state to slide out from */
 @starting-style {
-  .card-btn:hover .card-split,
-  .card-btn:focus-visible .card-split {
+  .card-btn--split .card-split {
     opacity: 0;
     transform: none;
   }
 }
-.card-btn:hover .card-base {
+.card-btn--split .card-base {
   filter: contrast(1.06) saturate(1.05);
 }
 .card-btn:focus-visible {

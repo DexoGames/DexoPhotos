@@ -3,13 +3,13 @@ import { CATEGORIES, CATEGORY_LABELS } from '../config.js';
 import { fmtDate, fmtTime } from '../lib/format.js';
 import { large, preload, thumb, thumbSrcSet, THUMB_SIZES } from '../lib/img.js';
 
-// The RGB-split layers only ever show on :hover / :focus-visible, so on touch
-// devices they were two extra copies of every thumb being fetched, decoded and
-// composited for nothing. Checked once at module load — a device doesn't
-// sprout a mouse mid-session.
-const CAN_HOVER =
-  typeof window === 'undefined' ||
-  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+// When the page last scrolled, so a mouse drifting over photos mid-scroll
+// doesn't flicker the colour split on and off.
+let lastScroll = -Infinity;
+if (typeof window !== 'undefined') {
+  window.addEventListener('scroll', () => (lastScroll = performance.now()), { passive: true });
+}
+const SCROLL_SETTLE_MS = 120;
 
 const ROW_UNIT = 8; // grid-auto-rows px — cards span a whole number of these
 const CAPTION_H = 78; // caption + card bottom spacing, must match CSS
@@ -34,11 +34,23 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
   const eager = index < 4;
   // The RGB-split layers are two more filtered, blended copies of the photo.
   // Mount them the first time a card is hovered instead of for every card.
+  const [mounted, setMounted] = useState(false);
+  // Whether the split is showing. Tracked here rather than with CSS :hover and
+  // :focus-visible, which both stick: :hover after a tap or while the page
+  // scrolls under a still mouse, :focus-visible after closing the lightbox.
   const [split, setSplit] = useState(false);
-  const onActive = () => {
-    preload(large(photo));
-    if (CAN_HOVER) setSplit(true);
+  const onPointer = (e) => {
+    if (e.pointerType !== 'mouse' || (!e.movementX && !e.movementY)) return;
+    if (performance.now() - lastScroll < SCROLL_SETTLE_MS) return;
+    setMounted(true);
+    setSplit(true);
   };
+  useEffect(() => {
+    if (!split) return;
+    const off = () => setSplit(false);
+    window.addEventListener('scroll', off, { passive: true });
+    return () => window.removeEventListener('scroll', off);
+  }, [split]);
   return (
     <figure
       className="card"
@@ -46,12 +58,19 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
     >
       <button
         type="button"
-        className="card-btn"
-        onClick={() => onOpen(index)}
+        className={`card-btn${split ? ' card-btn--split' : ''}`}
+        onClick={() => {
+          setSplit(false);
+          onOpen(index);
+        }}
         // Warm the full-size image while the user hovers/tabs, so the lightbox
         // usually has it ready by the time they click.
-        onPointerEnter={onActive}
-        onFocus={onActive}
+        onPointerEnter={() => preload(large(photo))}
+        onFocus={() => preload(large(photo))}
+        // Move, not enter: scrolling slides cards under a still mouse, and that
+        // shouldn't set them off.
+        onPointerMove={onPointer}
+        onPointerLeave={() => setSplit(false)}
         aria-label={`Open ${CATEGORY_LABELS[photo.category]} photo, taken ${fmtDate(photo.takenAt)}`}
       >
         <div
@@ -72,7 +91,7 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
               decoding="async"
             />
           </picture>
-          {split && (
+          {mounted && (
             <>
               <picture>
                 <ThumbSources photo={photo} />
