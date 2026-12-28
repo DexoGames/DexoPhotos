@@ -2,20 +2,33 @@
    DEXO — white / black / chromatic aberration, sharp & angular
    ============================================================ */
 
-/* Drop licensed Neue Haas WOFF2 files into public/fonts/ with these
-   exact names and they take over automatically (see README). */
+/* Inter Tight, one variable file covering every weight the site uses.
+   index.html preloads this same URL, so it is normally here before the first
+   paint. `block` rather than `swap`: swap painted the title in a lighter
+   system font first, then jumped to the heavy one. */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ahuQ2e8.woff2')
+    format('woff2');
+  font-weight: 500 900;
+  font-display: block;
+}
+
+/* Uncomment once the licensed Neue Haas WOFF2 files are in public/fonts/ (see
+   the README there). Left active without them, every visit 404s twice.
 @font-face {
   font-family: 'Neue Haas Grotesk Display Pro';
   src: url('/fonts/NeueHaasDisplay-Bold.woff2') format('woff2');
   font-weight: 700 900;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'Neue Haas Grotesk Display Pro';
   src: url('/fonts/NeueHaasDisplay-Medium.woff2') format('woff2');
   font-weight: 400 600;
-  font-display: swap;
+  font-display: block;
 }
+*/
 
 :root {
   --paper: #ffffff;
@@ -467,6 +480,15 @@ a {
 .card-btn:focus-visible .card-split--c {
   opacity: 0.9;
   transform: translateX(-7px);
+}
+/* The split layers are only mounted on first hover/focus, so give them a
+   state to slide out from */
+@starting-style {
+  .card-btn:hover .card-split,
+  .card-btn:focus-visible .card-split {
+    opacity: 0;
+    transform: none;
+  }
 }
 .card-btn:hover .card-base {
   filter: contrast(1.06) saturate(1.05);

@@ -47,16 +47,35 @@ const AVIF_PROBE =
   'data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZgAAAOptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAAA5waXRtAAAAAAABAAAAImlsb2MAAAAAREAAAQABAAAAAAEOAAEAAAAAAAAAFwAAACNpaW5mAAAAAAABAAAAFWluZmUCAAAAAAEAAGF2MDEAAAAAamlwcnAAAABLaXBjbwAAABNjb2xybmNseAABAA0ABoAAAAAMYXYxQ4EgAgAAAAAUaXNwZQAAAAAAAAACAAAAAgAAABBwaXhpAAAAAAMICAgAAAAXaXBtYQAAAAAAAAABAAEEAYIDBAAAAB9tZGF0EgAKBzgANhAQ0GkyCh+QP///xAAAr+4=';
 
 let avifOk = false;
-if (typeof Image !== 'undefined') {
+/** Settles once the probe has, for callers that render before anyone clicks. */
+export const formatReady = new Promise((resolve) => {
+  if (typeof Image === 'undefined') return resolve();
   const probe = new Image();
   probe.onload = () => {
     avifOk = probe.width === 2;
+    resolve();
   };
+  probe.onerror = () => resolve();
   probe.src = AVIF_PROBE;
-}
+});
 
 /** Lightbox-size URL in the best format this browser decodes. */
 export const large = (photo) => src(photo, 'l', avifOk ? 'avif' : 'webp');
 
 /** Same, at grid size — for the hero's WebGL samplers. */
 export const texture = (photo) => src(photo, 't', avifOk ? 'avif' : 'webp');
+
+const preloaded = new Set();
+/**
+ * Fetches a lightbox image ahead of time, once per URL. crossOrigin has to
+ * match the lightbox's own <img>, otherwise the browser treats the two as
+ * different requests and can't share one that is still in flight.
+ */
+export function preload(url, priority = 'auto') {
+  if (preloaded.has(url)) return;
+  preloaded.add(url);
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.fetchPriority = priority;
+  img.src = url;
+}

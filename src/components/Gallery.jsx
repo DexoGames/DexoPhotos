@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, CATEGORY_LABELS } from '../config.js';
 import { fmtDate, fmtTime } from '../lib/format.js';
-import { large, thumb, thumbSrcSet, THUMB_SIZES } from '../lib/img.js';
+import { large, preload, thumb, thumbSrcSet, THUMB_SIZES } from '../lib/img.js';
 
 // The RGB-split layers only ever show on :hover / :focus-visible, so on touch
 // devices they were two extra copies of every thumb being fetched, decoded and
@@ -10,15 +10,6 @@ import { large, thumb, thumbSrcSet, THUMB_SIZES } from '../lib/img.js';
 const CAN_HOVER =
   typeof window === 'undefined' ||
   window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-// Full-size images already warmed by a hover, so crossing the grid with the
-// mouse doesn't re-request them and crowd out the thumbs still loading.
-const warmed = new Set();
-const warm = (url) => {
-  if (warmed.has(url)) return;
-  warmed.add(url);
-  new Image().src = url;
-};
 
 const ROW_UNIT = 8; // grid-auto-rows px — cards span a whole number of these
 const CAPTION_H = 78; // caption + card bottom spacing, must match CSS
@@ -38,10 +29,16 @@ function ThumbSources({ photo }) {
 }
 
 function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
-  // The first row is above the fold on every breakpoint: load it eagerly and
-  // at high priority so the largest contentful paint isn't waiting behind the
-  // lazy-loading pass.
-  const eager = index < 3;
+  // The hero fills the first screen, so the first row loads straight away but
+  // without jumping ahead of the font and the hero photo.
+  const eager = index < 4;
+  // The RGB-split layers are two more filtered, blended copies of the photo.
+  // Mount them the first time a card is hovered instead of for every card.
+  const [split, setSplit] = useState(false);
+  const onActive = () => {
+    preload(large(photo));
+    if (CAN_HOVER) setSplit(true);
+  };
   return (
     <figure
       className="card"
@@ -53,8 +50,8 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
         onClick={() => onOpen(index)}
         // Warm the full-size image while the user hovers/tabs, so the lightbox
         // usually has it ready by the time they click.
-        onPointerEnter={() => warm(large(photo))}
-        onFocus={() => warm(large(photo))}
+        onPointerEnter={onActive}
+        onFocus={onActive}
         aria-label={`Open ${CATEGORY_LABELS[photo.category]} photo, taken ${fmtDate(photo.takenAt)}`}
       >
         <div
@@ -72,11 +69,10 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
               src={thumb(photo)}
               alt=""
               loading={eager ? 'eager' : 'lazy'}
-              fetchpriority={eager ? 'high' : 'auto'}
               decoding="async"
             />
           </picture>
-          {CAN_HOVER && (
+          {split && (
             <>
               <picture>
                 <ThumbSources photo={photo} />
@@ -85,8 +81,6 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
                   src={thumb(photo)}
                   alt=""
                   aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
                 />
               </picture>
               <picture>
@@ -96,8 +90,6 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
                   src={thumb(photo)}
                   alt=""
                   aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
                 />
               </picture>
             </>
@@ -137,6 +129,26 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  // Start fetching thumbs about two screens before they scroll into view. Native
+  // lazy-loading alone cuts it much finer in some browsers, so photos were
+  // still arriving as they appeared.
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.loading = 'eager';
+          io.unobserve(e.target);
+        });
+      },
+      { rootMargin: '200% 0px' }
+    );
+    el.querySelectorAll('.card-base[loading="lazy"]').forEach((img) => io.observe(img));
+    return () => io.disconnect();
+  }, [photos]);
 
   // Reveal-on-scroll for cards.
   useEffect(() => {

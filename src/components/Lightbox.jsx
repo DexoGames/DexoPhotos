@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import { CATEGORY_LABELS } from '../config.js';
 import { fmtDate, fmtTime } from '../lib/format.js';
-import { large } from '../lib/img.js';
+import { large, preload } from '../lib/img.js';
 import CAImage from './CAImage.jsx';
 
 export default function Lightbox({ photos, index, setIndex, onClose }) {
@@ -26,11 +26,11 @@ export default function Lightbox({ photos, index, setIndex, onClose }) {
     };
   }, [onClose, step]);
 
-  // Preload neighbours for snappy arrows.
+  // Preload neighbours for snappy arrows, behind the photo being viewed.
   useEffect(() => {
     [1, -1].forEach((d) => {
       const p = photos[(index + d + photos.length) % photos.length];
-      if (p) new Image().src = large(p);
+      if (p) preload(large(p), 'low');
     });
   }, [index, photos]);
 

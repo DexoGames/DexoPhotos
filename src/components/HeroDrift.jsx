@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Curtains, Plane } from 'curtainsjs';
 import featured from '../featured.json';
 import photosData from '../photos.json';
-import { texture } from '../lib/img.js';
+import { formatReady, texture } from '../lib/img.js';
 
 /**
  * Auto-cycling photo panel in the hero's empty right side (curtains.js).
@@ -18,6 +18,7 @@ import { texture } from '../lib/img.js';
  * something.
  */
 
+// vite.config.js preloads the first pick: keep the two in step
 const PICKS = (featured.length >= 2 ? featured : photosData).slice(0, 6);
 const MIN_HERO_WIDTH = 960;
 const MIN_PANEL_WIDTH = 280;
@@ -160,7 +161,13 @@ export default function HeroDrift({ heroRef, titleRef }) {
   const planeElRef = useRef(null);
   const [availableWidth, setAvailableWidth] = useState(0);
   const [failed, setFailed] = useState(false);
-  const enabled = availableWidth > 0;
+  const [formatKnown, setFormatKnown] = useState(false);
+  const enabled = formatKnown && availableWidth > 0;
+
+  // Wait for the AVIF check so the first photo is the one already preloaded.
+  useEffect(() => {
+    formatReady.then(() => setFormatKnown(true));
+  }, []);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -215,41 +222,56 @@ export default function HeroDrift({ heroRef, titleRef }) {
     });
     observer.observe(wrap);
 
-    let loaded = 0;
+    // Show the panel as soon as the first photo is in; the rest join the cycle
+    // as they arrive.
+    const loaded = new Set();
     let ready = false;
-    plane.onLoading(() => {
-      loaded++;
-      if (loaded >= PICKS.length) ready = true;
-    });
-    // safety net in case a texture stalls
-    const readyTimer = setTimeout(() => {
-      if (loaded >= 2) ready = true;
+    let late = false;
+    plane.onLoading((tex) => loaded.add(plane.textures.indexOf(tex)));
+    // safety net in case the first photo stalls: start from any that loaded
+    const lateTimer = setTimeout(() => {
+      late = true;
     }, 2500);
+    const nextLoaded = (from) => {
+      for (let k = 1; k < PICKS.length; k++) {
+        const i = (from + k) % PICKS.length;
+        if (loaded.has(i)) return i;
+      }
+      return -1;
+    };
 
     let hold = 0;
     let fading = false;
     plane.onRender(() => {
       const u = plane.uniforms;
-      if (ready && u.alpha.value < 1) u.alpha.value = Math.min(1, u.alpha.value + 0.02);
+      if (!ready && (loaded.has(0) || (late && loaded.size > 0))) {
+        u.from.value = loaded.has(0) ? 0 : nextLoaded(0);
+        ready = true;
+      }
+      if (!ready) return;
+      if (u.alpha.value < 1) u.alpha.value = Math.min(1, u.alpha.value + 0.02);
       if (reduced) return;
       u.time.value += 1 / 60;
       if (fading) {
         u.mix.value = Math.min(1, u.mix.value + 1 / (FADE_S * 60));
         if (u.mix.value >= 1) {
           u.from.value = u.to.value;
-          u.to.value = (u.to.value + 1) % PICKS.length;
           u.mix.value = 0;
           fading = false;
           hold = 0;
         }
       } else {
         hold += 1 / 60;
-        if (hold >= HOLD_S) fading = true;
+        const next = hold >= HOLD_S ? nextLoaded(u.from.value) : -1;
+        if (next >= 0) {
+          u.to.value = next;
+          fading = true;
+        }
       }
     });
 
     return () => {
-      clearTimeout(readyTimer);
+      clearTimeout(lateTimer);
       observer.disconnect();
       curtains.dispose();
     };
@@ -261,7 +283,14 @@ export default function HeroDrift({ heroRef, titleRef }) {
     <div className="hero-drift" ref={wrapRef} style={{ maxWidth: availableWidth }} aria-hidden="true">
       <div className="hero-drift-plane" ref={planeElRef}>
         {PICKS.map((p, i) => (
-          <img key={p.id} src={texture(p)} data-sampler={`uTex${i}`} crossOrigin="anonymous" alt="" />
+          <img
+            key={p.id}
+            fetchpriority={i === 0 ? 'high' : 'low'}
+            crossOrigin="anonymous"
+            src={texture(p)}
+            data-sampler={`uTex${i}`}
+            alt=""
+          />
         ))}
       </div>
     </div>
