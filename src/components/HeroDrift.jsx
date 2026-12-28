@@ -6,9 +6,10 @@ import { formatReady, texture } from '../lib/img.js';
 
 /**
  * Auto-cycling photo panel in the hero's empty right side (curtains.js).
- * The interior stays sharp; only the border dissolves into the page, the edge
- * silhouette waves gently, and the image→background gradient carries a rainbow
- * chromatic bleed that disperses outward.
+ * The photo fades into the page through a rounded, gently waving edge, and the
+ * whole thing is seen through a simulated lens: each wavelength of light is
+ * magnified by a slightly different amount, so the centre stays clean and
+ * colour fringes grow towards the edges like real chromatic aberration.
  * Absolutely positioned + pointer-events:none, so it never affects layout.
  * Renders nothing when it can't fit beside the name, with <2 photos, or if
  * WebGL fails.
@@ -29,26 +30,22 @@ const FADE_S = 1.6; // crossfade duration
 function makeShaders(n) {
   const idx = Array.from({ length: n }, (_, i) => i);
   const vertex = `
-precision mediump float;
+precision highp float;
 attribute vec3 aVertexPosition;
 attribute vec2 aTextureCoord;
 uniform mat4 uMVMatrix;
 uniform mat4 uPMatrix;
-${idx.map((i) => `uniform mat4 uTex${i}Matrix;`).join('\n')}
 varying vec2 vUv;
-${idx.map((i) => `varying vec2 vUv${i};`).join('\n')}
 void main() {
   gl_Position = uPMatrix * uMVMatrix * vec4(aVertexPosition, 1.0);
   vUv = aTextureCoord;
-  ${idx.map((i) => `vUv${i} = (uTex${i}Matrix * vec4(aTextureCoord, 0.0, 1.0)).xy;`).join('\n  ')}
 }
 `;
 
   const fragment = `
-precision mediump float;
+precision highp float;
 varying vec2 vUv;
-${idx.map((i) => `varying vec2 vUv${i};`).join('\n')}
-${idx.map((i) => `uniform sampler2D uTex${i};`).join('\n')}
+${idx.map((i) => `uniform sampler2D uTex${i};\nuniform mat4 uTex${i}Matrix;`).join('\n')}
 uniform float uTime;
 uniform float uMix;
 uniform int uFrom;
@@ -56,8 +53,18 @@ uniform int uTo;
 uniform float uAlpha;
 uniform float uAspect; // plane width / height, so the fade band is even on all sides
 
+/* the look, in units of the panel's height */
+const float DISPERSION = 0.25; // how far apart the colours spread
+const float FADE = 0.24;       // width of the fade into the page
+const float RADIUS = 0.34;     // corner rounding
+const float MARGIN = 0.045;    // gap between the panel's edge and the shape
+const float HAZE = 0.35;       // pastel rainbow in the fade
+const int SAMPLES = 32;        // wavelengths per pixel
+
 float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
 }
 float noise(vec2 p) {
   vec2 i = floor(p);
@@ -72,7 +79,7 @@ float noise(vec2 p) {
 float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.5;
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 4; i++) {
     v += a * noise(p);
     p *= 2.1;
     a *= 0.5;
@@ -80,76 +87,82 @@ float fbm(vec2 p) {
   return v;
 }
 
-vec3 sampleTex(int i, vec2 off) {
+vec3 sampleTex(int i, vec2 uv) {
+  vec4 p = vec4(uv, 0.0, 1.0);
   ${idx
-    .map((i) => `${i ? 'else ' : ''}if (i == ${i}) return texture2D(uTex${i}, vUv${i} + off).rgb;`)
+    .map(
+      (i) =>
+        `${i ? 'else ' : ''}if (i == ${i}) return texture2D(uTex${i}, (uTex${i}Matrix * p).xy).rgb;`
+    )
     .join('\n  ')}
   return vec3(1.0);
 }
+vec3 photo(vec2 uv) {
+  uv = clamp(uv, 0.002, 0.998);
+  vec3 c = sampleTex(uFrom, uv);
+  if (uMix > 0.0) c = mix(c, sampleTex(uTo, uv), smoothstep(0.0, 1.0, uMix));
+  return c;
+}
+
+/* distance inside the rounded shape: 0 at its edge, growing inwards */
+float inside(vec2 q, vec2 h, float wave) {
+  vec2 d = abs(q) - (h - RADIUS - MARGIN);
+  return RADIUS - length(max(d, 0.0)) - min(max(d.x, d.y), 0.0) + wave;
+}
+
+/* colour of a wavelength, x: 0 = 400nm violet, 1 = 700nm red (Zucconi) */
+vec3 bump(vec3 x, vec3 y) {
+  return clamp(1.0 - x * x - y, 0.0, 1.0);
+}
+vec3 spectrum(float x) {
+  return bump(vec3(3.545851, 2.932253, 2.415939) * (x - vec3(0.695491, 0.492283, 0.276999)),
+              vec3(0.023126, 0.152251, 0.526080))
+       + bump(vec3(3.903071, 3.211830, 3.965871) * (x - vec3(0.117486, 0.867550, 0.660779)),
+              vec3(0.848971, 0.884453, 0.739494));
+}
 
 void main() {
-  vec2 p = vUv - 0.5;
-  vec2 edgeUV = min(vUv, 1.0 - vUv);
+  vec2 h = vec2(uAspect, 1.0) * 0.5;
+  vec2 q = (vUv - 0.5) * vec2(uAspect, 1.0);
 
-  float n1 = fbm(vUv * 3.5 + uTime * 0.05);
-  float n2 = fbm(vUv * 3.5 - uTime * 0.04 + 7.31);
+  /* slow noise + a low sine moves the edge in and out */
+  float wave = ((fbm(vUv * 2.0 + uTime * 0.13) - 0.5) * 0.8
+              + sin((vUv.x * uAspect - vUv.y) * 4.0 + uTime * 0.7) * 0.2
+              + fbm(vUv * 3.5 + uTime * 0.12) - 0.5) * 0.03;
 
-  /* gently wave the edge silhouette: slow noise + a low, slow sine displacing
-     the border in and out. This moves the BORDER only, so the interior is
-     left sharp (not the sampling-wave style from before). */
-  float ripple = (fbm(vUv * 2.0 + uTime * 0.13) - 0.5) * 0.8
-               + sin((vUv.x * uAspect - vUv.y) * 4.0 + uTime * 0.7) * 0.2;
-  float wob = ripple * 0.04;
-
-  /* per-axis fades multiplied -> soft rounded corners (no diagonal seam),
-     wide gentle band so the colour reaches well into the page */
-  float fx = smoothstep(0.0, 0.48, edgeUV.x * uAspect + wob);
-  float fy = smoothstep(0.0, 0.48, edgeUV.y + wob);
-  float mask = fx * fy;                 // 0 at edge -> 1 interior
-  float edgeAmt = 1.0 - mask;           // only non-zero in the border band
-
-  /* melt the edge SHAPE into the fade; interior stays sharp */
-  vec2 melt = (vec2(n1, n2) - 0.5) * edgeAmt * 0.13;
-  melt.y += edgeAmt * 0.04 * n2; // slight downward drip
-
-  /* spectral rainbow bleed, smeared OUTWARD so the colour disperses into the
-     background as the image dissolves. Strength is edgeAmt^2 with no constant
-     term, so the interior is barely touched. */
-  vec2 dir = normalize(p + vec2(0.0001));
-  float amt = edgeAmt * edgeAmt * 0.34;
-  float m = smoothstep(0.0, 1.0, uMix);
-
+  /* Lens: sample the photo fading into white paper once per wavelength, each at
+     its own magnification. Summed in linear light, like light really adds up.
+     The per-pixel jitter hides the steps between samples. */
+  vec2 e = q / h;
+  float lens = DISPERSION * (0.08 + 0.85 * min(dot(e, e), 1.1));
+  float jitter = hash(gl_FragCoord.xy * 0.731);
   vec3 acc = vec3(0.0);
   vec3 wsum = vec3(0.0);
-  const int TAPS = 16;
-  for (int i = 0; i < TAPS; i++) {
-    float t = float(i) / float(TAPS - 1);
-    vec2 off = melt + dir * amt * t; // outward 0..1
-    /* full spectrum across the smear -> a rainbow, not a hard R/B split */
-    vec3 w = 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
-    vec3 c = mix(sampleTex(uFrom, off), sampleTex(uTo, off), m);
-    acc += c * w;
+  for (int i = 0; i < SAMPLES; i++) {
+    float x = (float(i) + jitter) / float(SAMPLES);
+    vec3 w = spectrum(x);
+    vec2 p = q * (1.0 + (x - 0.5) * lens);
+    float m = smoothstep(0.0, FADE, inside(p, h, wave));
+    vec3 c = vec3(1.0);
+    if (m > 0.0) c = mix(c, photo(p / vec2(uAspect, 1.0) + 0.5), m);
+    acc += w * c * c;
     wsum += w;
   }
-  acc /= max(wsum, vec3(0.001));
+  vec3 col = sqrt(acc / wsum);
 
-  /* A B&W photo smeared by chromatic aberration stays grey in smooth areas
-     (real dispersion only colours contrast edges) — that's the grey halo. So
-     as the image dissolves at the border, reveal a synthesized rainbow that
-     cycles around the edge and drifts in time, letting the colour reach out
-     into the white background instead of going grey. */
-  float ang = atan(p.y, p.x + 0.0001);
-  vec3 rainbow = 0.5 + 0.5 * cos(6.28318 * (ang * 0.5 + length(p) * 0.7 + uTime * 0.08)
+  /* soft pastel rainbow that turns around the fade */
+  float m = smoothstep(0.0, FADE, inside(q, h, wave) - 0.01);
+  vec3 rainbow = 0.5 + 0.5 * cos(atan(q.y, q.x + 0.0001) * 2.0 + length(q) * 5.0 + uTime * 0.5
                                  + vec3(0.0, 2.094, 4.188));
-  float reveal = smoothstep(0.60, 0.0, mask);   // 0 interior -> 1 at the edge
-  vec3 col = mix(acc, rainbow, reveal * reveal * 0.9);
+  col = mix(col, rainbow, clamp(HAZE * (1.0 - m) * m * 1.9, 0.0, 1.0));
 
-  /* give the rainbow a little extra coverage in the MIDDLE of the fade band so
-     it reads further into the page — tapering back to 0 at the very edge keeps
-     the boundary soft (no hard rectangle) */
-  float glow = reveal * (1.0 - reveal) * 0.8;
-  float a = max(mask, glow) * uAlpha;
-  gl_FragColor = vec4(col, a);
+  /* always reach plain page before the panel's edge, so no box shows */
+  vec2 g = h - abs(q);
+  col = mix(vec3(1.0), col, smoothstep(0.0, 0.075, min(g.x, g.y)));
+
+  /* turn "colour on white" into the same colour with (premultiplied) alpha */
+  float a = 1.0 - min(col.r, min(col.g, col.b));
+  gl_FragColor = vec4(col - (1.0 - a), a) * uAlpha;
 }
 `;
 
@@ -196,7 +209,8 @@ export default function HeroDrift({ heroRef, titleRef }) {
       pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
       autoResize: false,
       watchScroll: false,
-      premultipliedAlpha: false,
+      // With straight alpha, curtains blends the edge twice and it goes grey.
+      premultipliedAlpha: true,
     });
     curtains.onError(() => setFailed(true));
     curtains.onContextLost(() => setFailed(true));
