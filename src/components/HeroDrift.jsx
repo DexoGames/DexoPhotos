@@ -5,14 +5,15 @@ import photosData from '../photos.json';
 import { formatReady, texture } from '../lib/img.js';
 
 /**
- * Auto-cycling photo panel in the hero's empty right side (curtains.js).
+ * Auto-cycling photo panel in the hero's empty right side, or above the name on
+ * upright phones and tablets (curtains.js).
  * The photo fades into the page through a rounded, gently waving edge, and the
  * whole thing is seen through a simulated lens: each wavelength of light is
  * magnified by a slightly different amount, so the centre stays clean and
  * colour fringes grow towards the edges like real chromatic aberration.
- * Absolutely positioned + pointer-events:none, so it never affects layout.
- * Renders nothing when it can't fit beside the name, with <2 photos, or if
- * WebGL fails.
+ * Beside the name it is absolutely positioned, so it never affects layout; above
+ * the name it takes whatever height the text leaves free.
+ * Renders nothing when it has no room, with <2 photos, or if WebGL fails.
  *
  * Images come from photos/featured/ (src/featured.json). If that folder is
  * empty it falls back to the newest gallery photos so the hero still shows
@@ -24,10 +25,15 @@ const MAX_PICKS = 8;
 // vite.config.js preloads the first pick: keep the two in step
 const PICKS = (featured.length >= 2 ? featured : photosData).slice(0, MAX_PICKS);
 const MIN_HERO_WIDTH = 960;
+// photo above the name: same query as "upright screens" in src/index.css
+const STACKED = window.matchMedia('(max-width: 959px) and (orientation: portrait)');
 const MIN_PANEL_WIDTH = 280;
 const TITLE_GAP = 24;
 const HOLD_S = 4.5; // seconds each photo holds before crossfading
 const FADE_S = 1.6; // crossfade duration
+// Above the name, photos taller than the panel are cropped from the bottom more
+// than the top, to keep heads in: 0 = evenly, 1 = only the bottom.
+const KEEP_TOP = 0.8;
 
 function makeShaders(n) {
   const idx = Array.from({ length: n }, (_, i) => i);
@@ -174,14 +180,21 @@ void main() {
 export default function HeroDrift({ heroRef, titleRef }) {
   const wrapRef = useRef(null);
   const planeElRef = useRef(null);
+  const [stacked, setStacked] = useState(STACKED.matches);
   const [availableWidth, setAvailableWidth] = useState(0);
   const [failed, setFailed] = useState(false);
   const [formatKnown, setFormatKnown] = useState(false);
-  const enabled = formatKnown && availableWidth > 0;
+  const enabled = formatKnown && (stacked || availableWidth > 0);
 
   // Wait for the AVIF check so the first photo is the one already preloaded.
   useEffect(() => {
     formatReady.then(() => setFormatKnown(true));
+  }, []);
+
+  useEffect(() => {
+    const update = () => setStacked(STACKED.matches);
+    STACKED.addEventListener('change', update);
+    return () => STACKED.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
@@ -208,7 +221,7 @@ export default function HeroDrift({ heroRef, titleRef }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const curtains = new Curtains({
       container: wrap,
-      pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      pixelRatio: Math.min(window.devicePixelRatio || 1, stacked ? 2 : 1.5),
       autoResize: false,
       watchScroll: false,
       // With straight alpha, curtains blends the edge twice and it goes grey.
@@ -232,18 +245,36 @@ export default function HeroDrift({ heroRef, titleRef }) {
     });
     plane.onError(() => setFailed(true));
 
+    const keepTop = (tex) => {
+      if (!stacked) return;
+      const { width, height } = PICKS[plane.textures.indexOf(tex)];
+      const shown = Math.min(1, (width / height) * (wrap.clientHeight / wrap.clientWidth));
+      tex.offset.y = (KEEP_TOP * (1 - shown)) / 2;
+    };
+
     const observer = new ResizeObserver(() => {
       plane.uniforms.aspect.value = wrap.clientWidth / wrap.clientHeight;
       curtains.resize();
+      plane.textures.forEach(keepTop);
     });
     observer.observe(wrap);
+
+    // Don't keep drawing (and using battery) once it has scrolled away.
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) curtains.enableDrawing();
+      else curtains.disableDrawing();
+    });
+    visibility.observe(wrap);
 
     // Show the panel as soon as the first photo is in; the rest join the cycle
     // as they arrive.
     const loaded = new Set();
     let ready = false;
     let late = false;
-    plane.onLoading((tex) => loaded.add(plane.textures.indexOf(tex)));
+    plane.onLoading((tex) => {
+      loaded.add(plane.textures.indexOf(tex));
+      keepTop(tex);
+    });
     // safety net in case the first photo stalls: start from any that loaded
     const lateTimer = setTimeout(() => {
       late = true;
@@ -289,14 +320,23 @@ export default function HeroDrift({ heroRef, titleRef }) {
     return () => {
       clearTimeout(lateTimer);
       observer.disconnect();
+      visibility.disconnect();
       curtains.dispose();
     };
-  }, [enabled, failed]);
+  }, [enabled, failed, stacked]);
 
-  if (!enabled || failed || PICKS.length < 2) return null;
+  if (failed || PICKS.length < 2) return null;
+  // hold the photo's place from the first paint, so the name doesn't jump
+  if (!enabled) return stacked ? <div className="hero-drift" aria-hidden="true" /> : null;
 
   return (
-    <div className="hero-drift" ref={wrapRef} style={{ maxWidth: availableWidth }} aria-hidden="true">
+    <div
+      key={stacked ? 'above' : 'beside'}
+      className="hero-drift"
+      ref={wrapRef}
+      style={stacked ? undefined : { maxWidth: availableWidth }}
+      aria-hidden="true"
+    >
       <div className="hero-drift-plane" ref={planeElRef}>
         {PICKS.map((p, i) => (
           <img

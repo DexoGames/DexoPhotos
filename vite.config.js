@@ -40,7 +40,7 @@ const dexhibitionPages = () => ({
 
 /**
  * Preloads the first hero photo from the HTML, so it downloads alongside the
- * JS instead of after it. Mirrors PICKS and MIN_HERO_WIDTH in
+ * JS instead of after it. Mirrors PICKS, MIN_HERO_WIDTH and STACKED in
  * src/components/HeroDrift.jsx.
  */
 const preloadHeroPhoto = () => ({
@@ -58,7 +58,7 @@ const preloadHeroPhoto = () => ({
           as: 'image',
           type: 'image/avif',
           href: `${first.base}_t.avif`,
-          media: '(min-width: 960px)',
+          media: '(min-width: 960px), (orientation: portrait)',
           crossorigin: true,
         },
         injectTo: 'head',

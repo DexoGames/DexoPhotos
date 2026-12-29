@@ -126,15 +126,6 @@ a {
   outline: 2px solid currentColor;
   outline-offset: -6px;
 }
-.cut-img {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 22px),
-    calc(100% - 22px) 100%,
-    0 100%
-  );
-}
 
 /* --- nav -------------------------------------------------------- */
 .nav {
@@ -417,8 +408,14 @@ a {
 }
 
 .grid {
-  display: grid;
-  row-gap: 0;
+  position: relative;
+}
+
+/* narrow cards only have room for the date */
+@container (max-width: 270px) {
+  .card-cat {
+    display: none;
+  }
 }
 
 /* card */
@@ -426,6 +423,8 @@ a {
    button — a fully clipped element never reports as intersecting in
    Chromium, so the observed element itself must stay unclipped. */
 .card {
+  position: absolute;
+  container-type: inline-size;
   margin: 0;
   opacity: 0;
   transform: translateY(26px) skewY(1.5deg);
@@ -910,6 +909,70 @@ a {
   }
   .tabs {
     top: 54px;
+  }
+}
+
+/* upright screens: the photo fills the top and the name runs the full width
+   across its faded edge. Same query as STACKED in HeroDrift.jsx. */
+@media (max-width: 959px) and (orientation: portrait) {
+  .hero {
+    --pad: 28px;
+    min-height: calc(100svh - 62px); /* leaves the marquee in view */
+    padding: 44px var(--pad) 0;
+  }
+  .hero-drift {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    flex: 1 0 60vw;
+    width: calc(100% + 2 * var(--pad));
+    height: auto;
+    margin: 0 calc(-1 * var(--pad)) -9vw;
+  }
+  .hero-drift-plane {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-title {
+    /* DEXTER is 3.65 times as wide as its font size */
+    font-size: calc((100vw - 2 * var(--pad)) / 3.65);
+    margin-left: -0.03em;
+  }
+  .hero-kicker {
+    order: 1;
+    margin: 16px 0 0;
+  }
+  .hero-strip {
+    order: 2;
+    width: 100%;
+    margin: 16px 0;
+  }
+  .hero-cats {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    margin: 0 0 20px;
+  }
+  .hero-foot {
+    order: 4;
+    width: 100%;
+    margin: 0;
+  }
+  .hero-cta {
+    flex: 1 0 auto;
+    text-align: center;
+  }
+  /* the bottom is full of buttons, so this one sits beside the name */
+  .hero-corner.br {
+    bottom: 124px;
+    width: min(120px, 26vw);
+    height: min(120px, 26vw);
+  }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .hero {
+    --pad: 16px;
   }
 }
 

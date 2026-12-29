@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, CATEGORY_LABELS } from '../config.js';
 import { fmtDate, fmtTime } from '../lib/format.js';
 import { large, preload, thumb, thumbSrcSet, THUMB_SIZES } from '../lib/img.js';
+import { placeCards } from '../lib/placeCards.js';
 import SetLink from './SetLink.jsx';
 
 // When the page last scrolled, so a mouse drifting over photos mid-scroll
@@ -12,7 +13,6 @@ if (typeof window !== 'undefined') {
 }
 const SCROLL_SETTLE_MS = 120;
 
-const ROW_UNIT = 8; // grid-auto-rows px — cards span a whole number of these
 const CAPTION_H = 78; // caption + card bottom spacing, must match CSS
 
 /**
@@ -29,7 +29,7 @@ function ThumbSources({ photo }) {
   );
 }
 
-function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
+function PhotoCard({ photo, index, place, showCaption, showCategory, onOpen }) {
   // The hero fills the first screen, so the first row loads straight away but
   // without jumping ahead of the font and the hero photo.
   const eager = index < 4;
@@ -55,7 +55,7 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
   return (
     <figure
       className="card"
-      style={{ gridRowEnd: `span ${span}`, transitionDelay: `${(index % 3) * 70}ms` }}
+      style={{ ...place, transitionDelay: `${(index % 3) * 70}ms` }}
     >
       <button
         type="button"
@@ -75,7 +75,7 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
         aria-label={`Open ${CATEGORY_LABELS[photo.category]} photo, taken ${fmtDate(photo.takenAt)}`}
       >
         <div
-          className="card-img cut-img"
+          className="card-img"
           style={{
             aspectRatio: `${photo.width} / ${photo.height}`,
             backgroundImage: `url(${photo.placeholder})`,
@@ -192,10 +192,10 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
 
   const showCaption = layout.cols > 2;
   const bottomSpace = showCaption ? CAPTION_H : layout.gap;
-  const spanFor = (p) => {
-    const imgH = layout.colW * (p.height / p.width);
-    return Math.max(1, Math.ceil((imgH + bottomSpace) / ROW_UNIT));
-  };
+  const placed = useMemo(
+    () => placeCards(photos, { ...layout, below: bottomSpace }),
+    [photos, layout, bottomSpace]
+  );
 
   const counts = Object.fromEntries(
     CATEGORIES.map((c) => [
@@ -230,21 +230,13 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
           `npm run photos`
         </p>
       ) : (
-        <div
-          ref={gridRef}
-          className="grid"
-          style={{
-            gridTemplateColumns: `repeat(${layout.cols}, minmax(0, 1fr))`,
-            gridAutoRows: `${ROW_UNIT}px`,
-            columnGap: `${layout.gap}px`,
-          }}
-        >
+        <div ref={gridRef} className="grid" style={{ height: placed.height }}>
           {photos.map((p, i) => (
             <PhotoCard
               key={p.id}
               photo={p}
               index={i}
-              span={spanFor(p)}
+              place={placed.boxes[i]}
               showCaption={showCaption}
               showCategory={cat === 'all'}
               onOpen={onOpen}
