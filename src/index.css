@@ -530,6 +530,35 @@ a {
   font-size: 0.62rem;
 }
 
+/* the project and set a photo is also in. Sits in the space already under the
+   caption, so cards with one stay the same height as those without. */
+.set-link {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.card-cap .set-link {
+  height: 0;
+}
+.set-link a {
+  text-decoration: none;
+}
+.set-link a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.lb-meta .set-link {
+  margin-top: 8px;
+  font-size: 1rem;
+  white-space: normal; /* makes way for the arrows on phones */
+}
+.set-link a {
+  white-space: nowrap;
+}
+
 /* --- lightbox ---------------------------------------------------- */
 .lb {
   position: fixed;

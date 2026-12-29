@@ -214,7 +214,7 @@ for (const cat of CATEGORIES) {
   gallery = gallery.concat(await processGroup(cat, galleryPrev, expectedOutputs, counters));
 }
 gallery.sort(byDateDesc);
-await writeFile(galleryFile, JSON.stringify(gallery, null, 2));
+// written further down, once the sets are known
 
 // --- featured (hero drift) -------------------------------------------------
 const featuredFile = path.join(ROOT, 'src', 'featured.json');
@@ -272,6 +272,29 @@ for (const folder of (await listDir(setsRoot)).folders) {
   for (const set of folders) await addSet(path.join(dir, set), named(folder));
 }
 await writeFile(setsFile, JSON.stringify(sets, null, 2));
+
+// --- gallery photos that are also in a set ---------------------------------
+// The same file, or another edit of the same shot: same camera number, taken
+// the same second. The number alone repeats between cameras, and the time alone
+// is shared by photos shot in a burst.
+const shot = (p) => {
+  const number = path.basename(p.id).match(/^(?:dsc|img|dscf|pxl)?-?(\d{4,})/)?.[1];
+  return number && `${number} ${p.takenAt}`;
+};
+const inSet = new Map();
+for (const { path: link, title, project, photos } of sets) {
+  for (const p of photos) {
+    for (const key of [p.srcHash, shot(p)]) {
+      if (key && !inSet.has(key)) inSet.set(key, { path: link, title, project });
+    }
+  }
+}
+gallery = gallery.map(({ set: _old, ...p }) => {
+  const set = inSet.get(p.srcHash) ?? inSet.get(shot(p));
+  if (set) console.log(`  ${p.id} is also in ${[set.project?.title, set.title].filter(Boolean).join(' / ')}`);
+  return set ? { ...p, set } : p;
+});
+await writeFile(galleryFile, JSON.stringify(gallery, null, 2));
 
 // --- clean up orphaned outputs --------------------------------------------
 for (const group of [...CATEGORIES, FEATURED, DEXHIBITIONS]) {

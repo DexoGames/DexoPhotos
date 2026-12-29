@@ -789,7 +789,15 @@
     "base": "/photos/street/dsc01704",
     "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYABAAPu1mqk4ppaOiMAgBMB2JQBhSP/wHjqpLPdtqeCiVwAAA/vKgcM/WMPqQ5muSmcQXemvVijKJY7pyCV6O23byjFchHGi3vUAutkWa5LLNJuUNVuSnvIrx5xJtEAZoObaaF6+ex88eW1o8ZAAA",
     "srcHash": "6df5c46b10d7f780",
-    "pipelineVersion": 3
+    "pipelineVersion": 3,
+    "set": {
+      "path": "germany-2026/leute",
+      "title": "Leute",
+      "project": {
+        "key": "germany-2026",
+        "title": "Germany 2026"
+      }
+    }
   },
   {
     "id": "street/dsc01659",
@@ -800,7 +808,15 @@
     "base": "/photos/street/dsc01659",
     "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JaAC2yB50Ou0TaKqQcX8AAP7pVV/XWjkvVAWvdR9LcN1xp4M7Qz6DvxpbsymNj6JRzyMd8qguegSm9WEkGeQQM5bjhqRvZQ6AeN+ume/Gb23Z0xeT7OXDi6wBn5Sj949tdssoWwmh1yhlBlAAAA==",
     "srcHash": "e2b81977a43d59c8",
-    "pipelineVersion": 3
+    "pipelineVersion": 3,
+    "set": {
+      "path": "germany-2026/leute",
+      "title": "Leute",
+      "project": {
+        "key": "germany-2026",
+        "title": "Germany 2026"
+      }
+    }
   },
   {
     "id": "street/dsc01652",
@@ -822,7 +838,15 @@
     "base": "/photos/street/dsc01646",
     "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBACdASoYACQAPt1apE2opSOiOrZoARAbiWkAAD0ObvJYe1xtvHWA3jMNxQAA/vQlG8lNv9v+uUFNXunSJYajf6dmZAbTW2SRj6qfzrvO1noYfKMEYgS6d1/ZxnAAAAA=",
     "srcHash": "f0e2b73da95fc93b",
-    "pipelineVersion": 3
+    "pipelineVersion": 3,
+    "set": {
+      "path": "germany-2026/leute",
+      "title": "Leute",
+      "project": {
+        "key": "germany-2026",
+        "title": "Germany 2026"
+      }
+    }
   },
   {
     "id": "street/dsc01644",
@@ -833,7 +857,15 @@
     "base": "/photos/street/dsc01644",
     "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBQCdASoYACQAPtlcpE2oJaOiOrZoAQAbCWUAuwBQ37dTFhlLZoUyKbYMLm9/dupFxnloAP5QW9Z8NdrPvUE1P8yoOWRrjuV9pi4HdE89+5/H37lfHcAgA9aMXs3TiTeZavTajyDuZM5oaPaoFc3gx77yNUURRPVUZDqTE7+AV8VZoxnxRTAwF3SFAAAA",
     "srcHash": "1e25177b6c169e49",
-    "pipelineVersion": 3
+    "pipelineVersion": 3,
+    "set": {
+      "path": "germany-2026/leute",
+      "title": "Leute",
+      "project": {
+        "key": "germany-2026",
+        "title": "Germany 2026"
+      }
+    }
   },
   {
     "id": "street/dsc01565",

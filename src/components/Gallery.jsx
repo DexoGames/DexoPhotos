@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, CATEGORY_LABELS } from '../config.js';
 import { fmtDate, fmtTime } from '../lib/format.js';
 import { large, preload, thumb, thumbSrcSet, THUMB_SIZES } from '../lib/img.js';
+import SetLink from './SetLink.jsx';
 
 // When the page last scrolled, so a mouse drifting over photos mid-scroll
 // doesn't flicker the colour split on and off.
@@ -126,6 +127,7 @@ function PhotoCard({ photo, index, span, showCaption, showCategory, onOpen }) {
               <span className="card-cat mono">{CATEGORY_LABELS[photo.category]}</span>
             )}
           </div>
+          {photo.set && <SetLink set={photo.set} />}
         </figcaption>
       )}
     </figure>
