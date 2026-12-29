@@ -1,5 +1,5 @@
 /* ============================================================
-   Dexhibitions: white walls, photos hung on a centre line.
+   Dexhibitions: white walls, photos hung in rows.
    The colour split stays in the titles, nothing else moves or glows
    apart from the photos rearranging between views.
    ============================================================ */
@@ -10,10 +10,8 @@ body {
 }
 
 .dex {
-  max-width: 1440px;
   min-height: 100svh;
-  margin: 0 auto;
-  padding: 96px 28px 120px;
+  padding: 96px max(28px, 6vw, (100vw - 1400px) / 2) 120px;
 }
 .dex a {
   text-decoration: none;
@@ -76,22 +74,16 @@ body {
   gap: var(--gap);
   width: 100%;
 }
-.hang-item {
+/* one photo, or two stacked beside a big one */
+.hang-cell {
   display: flex;
-  flex: 1 1 0;
+  flex: none;
   flex-direction: column;
-  justify-content: center;
-  min-width: 0;
+  gap: var(--gap);
 }
 /* rows too tall to fill the width take turns on each side */
 .hang-row:nth-child(even) {
   align-self: flex-end;
-}
-.hang--solo .hang-row {
-  align-self: center;
-}
-.hang--solo {
-  gap: 14svh;
 }
 .hang--sheet {
   --gap: clamp(3px, 0.6vw, 8px);
@@ -124,10 +116,6 @@ body {
   display: flex;
   flex: 1;
   flex-direction: column;
-}
-/* photos share a centre line, labels share a baseline below them */
-.cover picture {
-  margin-block: auto;
 }
 .cover-label {
   display: flex;
@@ -188,11 +176,11 @@ body {
 .pile {
   display: flex;
   align-items: center;
+  isolation: isolate;
   --lap: min(7vw, 100px); /* how far each photo tucks under the next */
   padding-left: var(--lap);
 }
 .pile-item {
-  position: relative;
   flex: 1 1 0;
   min-width: 0;
   margin-left: calc(var(--lap) * -1);
@@ -279,9 +267,6 @@ body {
   }
   .wall-label {
     position: static;
-  }
-  .hang--solo {
-    gap: 40px;
   }
   .project + .project {
     margin-top: 64px;

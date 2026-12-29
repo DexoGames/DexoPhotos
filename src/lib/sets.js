@@ -1,3 +1,6 @@
+/** Whether a photo is the one config.js calls e.g. 'DSC01631'. */
+export const isNamed = (photo, name) => photo.id.endsWith(`/${name.toLowerCase()}`);
+
 export const setUrl = (path = '') => `/dexhibitions/${path && `${path}/`}`;
 
 /** Sets gathered by project, with any that aren't in one last. */

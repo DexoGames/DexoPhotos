@@ -1,31 +1,26 @@
 import { useState } from 'react';
 import { SETS } from '../config.js';
-import useNarrow from '../hooks/useNarrow.js';
-import { evenRows, rowsOf } from '../lib/hang.js';
 import { fmtDate } from '../lib/format.js';
 import { large, preload } from '../lib/img.js';
-import { groupSets, setUrl } from '../lib/sets.js';
+import { groupSets, isNamed, setUrl } from '../lib/sets.js';
 import Hang, { Photo } from './Hang.jsx';
 import Lightbox from './Lightbox.jsx';
 
 /** One set's photos, hung the way config.js asks. */
-function SetWall({ set, share = 1, eager = false }) {
+function SetWall({ set, share, eager = false }) {
   const [open, setOpen] = useState(null);
-  const narrow = useNarrow();
-  const style = SETS[set.path]?.hang ?? 'wall';
-  const { photos } = set;
-  const rows = {
-    wall: () => rowsOf(photos, narrow ? [1, 2, 2] : [1, 2, 3, 2]),
-    solo: () => rowsOf(photos, [1]),
-    sheet: () => evenRows(photos, narrow ? 3 : 5),
-  }[style]();
+  const { hang, big = [], full = [], order = [] } = SETS[set.path] ?? {};
+  const isIn = (names) => (photo) => names.some((name) => isNamed(photo, name));
+  const first = order.map((name) => set.photos.find((p) => isNamed(p, name))).filter(Boolean);
+  const photos = [...new Set([...first, ...set.photos])];
   return (
     <>
       <Hang
-        className={`hang--${style}`}
-        rows={rows}
-        even={style === 'sheet' ? 'height' : 'area'}
-        max={style === 'sheet' ? 40 : 82}
+        items={photos}
+        isBig={isIn(big)}
+        isFull={isIn(full)}
+        sheet={hang === 'sheet'}
+        max={hang === 'sheet' ? 40 : 78}
         share={share}
       >
         {(photo, sizes, row) => (
@@ -99,7 +94,7 @@ export function ProjectPage({ project, sets }) {
           <h2 className="wall-label">
             <a href={setUrl(set.path)}>{set.title}</a>
           </h2>
-          <SetWall set={set} share={0.72} eager={i === 0} />
+          <SetWall set={set} share={0.66} eager={i === 0} />
         </section>
       ))}
       {next !== group && <Next to={next.project.key} title={next.project.title} />}

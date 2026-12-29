@@ -1,42 +1,38 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { SETS } from '../config.js';
-import useNarrow from '../hooks/useNarrow.js';
-import { groupSets, setUrl } from '../lib/sets.js';
-import { fitRow, rowsOf } from '../lib/hang.js';
+import { groupSets, isNamed, setUrl } from '../lib/sets.js';
 import Hang, { Photo, ratio } from './Hang.jsx';
 
 const VIEWS = [
   { key: 'sets', label: 'SETS' },
-  { key: 'grouped', label: 'GROUPED' },
   { key: 'projects', label: 'PROJECTS' },
 ];
 
 const cover = ({ path, photos }) => {
-  const name = SETS[path]?.cover?.toLowerCase();
-  return photos.find((p) => p.id.endsWith(`/${name}`)) ?? photos[0];
+  const name = SETS[path]?.cover;
+  return (name && photos.find((p) => isNamed(p, name))) || photos[0];
 };
-// The same name in every view is what makes the photos travel between them.
-const travels = (set) => ({ viewTransitionName: `set-${set.path.replace('/', '--')}` });
+// The same name in both views is what makes the photos travel between them, and
+// the same stacking keeps the overlap steady on the way. Portraits have the least
+// to spare in a pile, so they go on top.
+const travels = (set) => ({
+  viewTransitionName: `set-${set.path.replace('/', '--')}`,
+  position: 'relative',
+  zIndex: ratio(cover(set)) < 1 ? 1 : 0,
+});
 
-function Covers({ sets, share, max, showProject, eager = true }) {
-  const narrow = useNarrow();
+function Covers({ sets }) {
   return (
-    <Hang
-      className="hang--covers"
-      rows={rowsOf(sets, narrow ? [1, 2] : [2, 3], 2)}
-      photoOf={cover}
-      max={max}
-      share={share}
-    >
+    <Hang items={sets} photoOf={cover} max={62}>
       {(set, sizes, row) => (
         <a className="cover" href={setUrl(set.path)}>
-          <Photo photo={cover(set)} sizes={sizes} eager={eager && row === 0} style={travels(set)} />
+          <Photo photo={cover(set)} sizes={sizes} eager={row === 0} style={travels(set)} />
           <span className="cover-label">
             <span className="cover-title">
               {set.title} <sup className="mono">{set.photos.length}</sup>
             </span>
-            {showProject && set.project && <span className="cover-project">{set.project.title}</span>}
+            {set.project && <span className="cover-project">{set.project.title}</span>}
           </span>
         </a>
       )}
@@ -44,20 +40,12 @@ function Covers({ sets, share, max, showProject, eager = true }) {
   );
 }
 
-function Grouped({ groups }) {
-  return groups.map(({ project, sets }, g) => (
-    <section className="labelled" key={project?.key ?? 'standalone'}>
-      <h2 className="wall-label">
-        {project ? <a href={setUrl(project.key)}>{project.title}</a> : 'Standalone'}
-      </h2>
-      <Covers sets={sets} share={0.72} max={52} eager={g === 0} />
-    </section>
-  ));
-}
-
-/** Keeps the tallest photo in a pile to 62% of the screen's height. */
-const pileWidth = (sets) =>
-  `calc(${fitRow(sets.map((s) => ratio(cover(s)))).width * 62}svh - ${sets.length - 1} * var(--lap))`;
+/** Covers in a pile are equal in area, with the tallest at 62% of the screen's height. */
+const pileWidth = (sets) => {
+  const ratios = sets.map((s) => ratio(cover(s)));
+  const width = ratios.reduce((sum, r) => sum + Math.sqrt(r), 0) * Math.sqrt(Math.min(...ratios));
+  return `calc(${(width * 62).toFixed(1)}svh - ${sets.length - 1} * var(--lap))`;
+};
 
 function Projects({ groups }) {
   return groups
@@ -123,8 +111,7 @@ export default function SetsIndex({ sets }) {
           ))}
         </div>
       )}
-      {(view === 'sets' || !hasProjects) && <Covers sets={sets} max={62} showProject />}
-      {hasProjects && view === 'grouped' && <Grouped groups={groups} />}
+      {(view === 'sets' || !hasProjects) && <Covers sets={sets} />}
       {hasProjects && view === 'projects' && <Projects groups={groups} />}
     </main>
   );
