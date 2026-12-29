@@ -30,6 +30,18 @@ export const thumbSrcSet = (photo, fmt) =>
   `${src(photo, 's', fmt)} 420w, ${src(photo, 't', fmt)} 840w`;
 
 /**
+ * Every size, for photos hung larger than the grid. Renditions are capped by
+ * their longest edge, so a portrait is narrower than its number suggests.
+ */
+export const fullSrcSet = (photo, fmt) =>
+  [['s', 420], ['t', 840], ['l', 1600]]
+    .map(([size, edge]) => {
+      const w = Math.round(edge * Math.min(1, photo.width / photo.height));
+      return `${src(photo, size, fmt)} ${w}w`;
+    })
+    .join(', ');
+
+/**
  * Rendered card width based on the gallery padding and grid gaps. The grid
  * switches to 3 and 4 columns at 640px and 1024px of inner width.
  */

@@ -1,0 +1,292 @@
+/* ============================================================
+   Dexhibitions: white walls, photos hung on a centre line.
+   The colour split stays in the titles, nothing else moves or glows
+   apart from the photos rearranging between views.
+   ============================================================ */
+
+/* `hidden` here would stop the wall labels sticking */
+body {
+  overflow-x: clip;
+}
+
+.dex {
+  max-width: 1440px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 96px 28px 120px;
+}
+.dex a {
+  text-decoration: none;
+}
+
+/* the word runs the full width of the page */
+.dex-title {
+  container-type: inline-size;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -0.03em; /* any tighter and the I, T, I run together */
+  line-height: 0.84;
+  white-space: nowrap;
+}
+.dex-title span {
+  display: block;
+  margin-left: -0.034em;
+  font-size: 14.45cqw;
+}
+
+/* --- view switch ------------------------------------------------- */
+.views {
+  display: flex;
+  gap: 26px;
+  margin: 26px 0 64px;
+}
+.view {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 800 0.95rem var(--font-display);
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.view:hover {
+  opacity: 1;
+}
+.view[aria-pressed='true'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+.dex :is(.view, a):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* --- hanging ----------------------------------------------------- */
+.hang {
+  --gap: clamp(12px, 3.4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 1.5);
+}
+.hang-row {
+  display: flex;
+  gap: var(--gap);
+  width: 100%;
+}
+.hang-item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+/* rows too tall to fill the width take turns on each side */
+.hang-row:nth-child(even) {
+  align-self: flex-end;
+}
+.hang--solo .hang-row {
+  align-self: center;
+}
+.hang--solo {
+  gap: 14svh;
+}
+.hang--sheet {
+  --gap: clamp(3px, 0.6vw, 8px);
+  gap: var(--gap);
+}
+.hang--sheet .hang-row {
+  align-self: flex-start;
+}
+
+.hung {
+  width: 100%;
+  height: auto;
+  background: center / cover;
+}
+.hung-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hung-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* --- covers ------------------------------------------------------ */
+.cover {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+/* photos share a centre line, labels share a baseline below them */
+.cover picture {
+  margin-block: auto;
+}
+.cover-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 12px;
+}
+.cover-title {
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cover-project {
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+.dex sup {
+  font-size: 0.65rem;
+  letter-spacing: 0;
+  opacity: 0.65;
+}
+.dex a:hover :is(.cover-title, .project-title),
+.wall-label a:hover,
+.set-up:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* --- label on the left, photos on the right ---------------------- */
+.labelled {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr);
+  gap: 28px;
+}
+.labelled + .labelled {
+  margin-top: 18svh;
+}
+.wall-label {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* --- projects: each one's sets gathered into a pile --------------- */
+.project {
+  display: block;
+}
+.project + .project {
+  margin-top: 14svh;
+}
+.pile {
+  display: flex;
+  align-items: center;
+  --lap: min(7vw, 100px); /* how far each photo tucks under the next */
+  padding-left: var(--lap);
+}
+.pile-item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: calc(var(--lap) * -1);
+}
+.pile .hung {
+  outline: clamp(3px, 0.6vw, 8px) solid var(--paper);
+}
+.project-title {
+  margin: 18px 0 0;
+  font-size: clamp(2.2rem, 6.5vw, 5.6rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.dex a:hover .project-title {
+  text-decoration-thickness: 4px;
+}
+.project-title sup {
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+/* --- set and project pages --------------------------------------- */
+.set-head {
+  margin-bottom: clamp(40px, 9svh, 96px);
+}
+.set-up {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 700;
+}
+.set-title {
+  margin: 6px 0 0 -0.04em;
+  font-size: clamp(3rem, 11vw, 10rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.next {
+  display: block;
+  margin-top: 20svh;
+  font-size: clamp(2.2rem, 6.5vw, 5.6rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-align: right;
+}
+.next span {
+  display: inline-block;
+  transition: translate 0.2s ease;
+}
+.next:hover span {
+  translate: 0.12em 0;
+}
+
+/* --- rearranging ------------------------------------------------- */
+.nav {
+  view-transition-name: nav; /* so photos pass under it */
+}
+::view-transition-group(*) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+@media (max-width: 640px) {
+  .dex {
+    padding: 78px 16px 80px;
+  }
+  .views {
+    margin: 14px 0 34px;
+  }
+  .labelled {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .labelled + .labelled {
+    margin-top: 72px;
+  }
+  .wall-label {
+    position: static;
+  }
+  .hang--solo {
+    gap: 40px;
+  }
+  .project + .project {
+    margin-top: 64px;
+  }
+  .next {
+    margin-top: 90px;
+  }
+}

@@ -5,6 +5,11 @@
  *   photos/live-music/  photos/street/  photos/abstract/  photos/other/
  * Hero "drift" images (the melting panel next to the name) go in their own:
  *   photos/featured/
+ * Dexhibitions are folders of folders, titled after the folder itself:
+ *   photos/dexhibitions/Germany 2026/Pigeons/   a set inside a project
+ *   photos/dexhibitions/Pigeons/                a set on its own
+ * Projects, sets and the photos in them all go in name order. To choose the
+ * order, put a number in front ("1 Pigeons"); it isn't shown in the title.
  * then run `npm run photos`.
  *
  * For every source image this produces (in public/photos/<group>/), in both
@@ -41,6 +46,7 @@ const SRC = path.join(ROOT, 'photos');
 const OUT = path.join(ROOT, 'public', 'photos');
 const CATEGORIES = ['live-music', 'street', 'abstract', 'other'];
 const FEATURED = 'featured';
+const DEXHIBITIONS = 'dexhibitions';
 const EXTS = new Set(['.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp', '.avif']);
 
 // [suffix, max edge, webp quality, avif quality]
@@ -91,11 +97,11 @@ async function mapLimit(items, fn) {
 }
 
 /**
- * Processes every image in one source group (a category or "featured") and
- * returns its manifest entries. Reuses unchanged outputs from prevById.
+ * Processes every image in one source group (a category, "featured" or a
+ * Dexhibitions set) and returns its manifest entries. Reuses unchanged outputs
+ * from prevById. `dir` is only needed when the folder isn't named after the group.
  */
-async function processGroup(group, prevById, expectedOutputs, counters) {
-  const dir = path.join(SRC, group);
+async function processGroup(group, prevById, expectedOutputs, counters, dir = path.join(SRC, group)) {
   const outDir = path.join(OUT, group);
   await mkdir(dir, { recursive: true });
   await mkdir(outDir, { recursive: true });
@@ -217,19 +223,72 @@ const featured = await processGroup(FEATURED, featuredPrev, expectedOutputs, cou
 featured.sort(byDateDesc);
 await writeFile(featuredFile, JSON.stringify(featured, null, 2));
 
+// --- dexhibitions ----------------------------------------------------------
+const byName = (a, b) => a.localeCompare(b, 'en', { numeric: true });
+const isPhoto = (f) => EXTS.has(path.extname(f).toLowerCase());
+// "1 Bird's eye" -> { key: 'birds-eye', title: "Bird's eye" }
+const named = (folder) => {
+  const title = folder.normalize('NFC').replace(/^\d{1,2}[\s._-]+/, '');
+  const ascii = title.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '');
+  return { key: slugify(ascii), title };
+};
+const listDir = async (dir) => {
+  const entries = await readdir(dir, { withFileTypes: true });
+  return {
+    folders: entries.filter((e) => e.isDirectory()).map((e) => e.name).sort(byName),
+    photos: entries.filter((e) => e.isFile() && isPhoto(e.name)).map((e) => e.name),
+  };
+};
+
+const setsFile = path.join(ROOT, 'src', 'dexhibitions.json');
+const setsPrev = new Map(
+  (await loadManifest(setsFile)).flatMap((s) => s.photos).map((p) => [p.id, p])
+);
+const setsRoot = path.join(SRC, DEXHIBITIONS);
+await mkdir(setsRoot, { recursive: true });
+const sets = [];
+const addSet = async (dir, project) => {
+  const { key, title } = named(path.basename(dir));
+  const slug = [project?.key, key].filter(Boolean).join('/');
+  if (sets.some((s) => s.path === slug || s.project?.key === slug)) {
+    throw new Error(`Two Dexhibitions folders would share the link /${DEXHIBITIONS}/${slug}/`);
+  }
+  const photos = await processGroup(
+    `${DEXHIBITIONS}/${slug}`, setsPrev, expectedOutputs, counters, dir
+  );
+  photos.sort((a, b) => byName(a.id, b.id));
+  if (photos.length) sets.push({ path: slug, title, project, photos });
+};
+for (const folder of (await listDir(setsRoot)).folders) {
+  const dir = path.join(setsRoot, folder);
+  const { folders, photos } = await listDir(dir);
+  if (!folders.length) {
+    await addSet(dir, null);
+    continue;
+  }
+  if (photos.length) {
+    console.warn(`  ⚠ ${folder}: ${photos.length} photo(s) outside a set folder won't be shown`);
+  }
+  for (const set of folders) await addSet(path.join(dir, set), named(folder));
+}
+await writeFile(setsFile, JSON.stringify(sets, null, 2));
+
 // --- clean up orphaned outputs --------------------------------------------
-for (const group of [...CATEGORIES, FEATURED]) {
+for (const group of [...CATEGORIES, FEATURED, DEXHIBITIONS]) {
   const outDir = path.join(OUT, group);
   if (!existsSync(outDir)) continue;
-  for (const f of await readdir(outDir)) {
-    const p = path.join(outDir, f);
-    if (!expectedOutputs.has(p)) await rm(p);
+  for (const f of await readdir(outDir, { recursive: true, withFileTypes: true })) {
+    const p = path.join(f.parentPath ?? f.path, f.name);
+    if (f.isFile() && !expectedOutputs.has(p)) await rm(p, { force: true });
+    // folders left behind by renamed or deleted sets
+    const used = [...expectedOutputs].some((out) => out.startsWith(p + path.sep));
+    if (f.isDirectory() && !used) await rm(p, { recursive: true, force: true });
   }
 }
 
 console.log(
-  `\n${gallery.length} gallery + ${featured.length} featured photos ` +
-    `(${counters.processed} processed, ${counters.skipped} unchanged) -> src/photos.json, src/featured.json`
+  `\n${gallery.length} gallery + ${featured.length} featured photos + ${sets.length} sets ` +
+    `(${counters.processed} processed, ${counters.skipped} unchanged) -> src/photos.json, src/featured.json, src/dexhibitions.json`
 );
 if (counters.noDate > 0) {
   console.warn(

@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { CATEGORY_LABELS } from '../config.js';
 import { fmtDate, fmtTime } from '../lib/format.js';
-import { large, preload } from '../lib/img.js';
+import { gridSrc, large, preload } from '../lib/img.js';
 import CAImage from './CAImage.jsx';
 
-export default function Lightbox({ photos, index, setIndex, onClose }) {
+/**
+ * `caption` replaces the category under the date. `plain` shows the photo as it
+ * is, without the lens fringing.
+ */
+export default function Lightbox({ photos, index, setIndex, onClose, caption, plain = false }) {
   const photo = photos[index];
+  const label = caption ?? CATEGORY_LABELS[photo?.category];
   const dialogRef = useRef(null);
 
   const step = useCallback(
@@ -71,7 +76,7 @@ export default function Lightbox({ photos, index, setIndex, onClose }) {
       tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      aria-label={`${CATEGORY_LABELS[photo.category]} photo, taken ${fmtDate(photo.takenAt)}`}
+      aria-label={`${label} photo, taken ${fmtDate(photo.takenAt)}`}
     >
       <header className="lb-head">
         <span className="mono">
@@ -83,7 +88,19 @@ export default function Lightbox({ photos, index, setIndex, onClose }) {
       </header>
 
       <div className="lb-stage" onClick={onClose}>
-        <CAImage photo={photo} />
+        {plain ? (
+          <img
+            key={photo.id}
+            className="lb-plain"
+            src={large(photo)}
+            crossOrigin="anonymous"
+            alt=""
+            style={{ backgroundImage: `url("${gridSrc(photo)}"), url("${photo.placeholder}")` }}
+            onClick={(e) => e.stopPropagation()}
+          />
+        ) : (
+          <CAImage photo={photo} />
+        )}
       </div>
 
       <footer className="lb-foot">
@@ -91,7 +108,7 @@ export default function Lightbox({ photos, index, setIndex, onClose }) {
           <p className="lb-date mono">
             {fmtDate(photo.takenAt)} — {fmtTime(photo.takenAt)}
           </p>
-          <p className="lb-cat mono">{CATEGORY_LABELS[photo.category]}</p>
+          <p className="lb-cat mono">{label}</p>
         </div>
         <div className="lb-nav">
           <button type="button" className="lb-arrow cut" onClick={() => step(-1)} aria-label="Previous photo">

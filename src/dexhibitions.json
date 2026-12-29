@@ -1,0 +1,384 @@
+[
+  {
+    "path": "germany-2026/from-above",
+    "title": "From Above",
+    "project": {
+      "key": "germany-2026",
+      "title": "Germany 2026"
+    },
+    "photos": [
+      {
+        "id": "dexhibitions/germany-2026/from-above/dsc01564",
+        "category": "dexhibitions/germany-2026/from-above",
+        "takenAt": "2026-07-14T11:08:39.000Z",
+        "width": 2922,
+        "height": 1948,
+        "base": "/photos/dexhibitions/germany-2026/from-above/dsc01564",
+        "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JQBOmUABJ/B6MlBHIFlW+IWAA/uzfFUsVHyba6Svot+extAEw9dwmhAZ/bLrjlAM1+brKYWBSDYCs8nXahjSsVhGjOM3KPY5vFFj8j5UNrC4AAAA=",
+        "srcHash": "da5a555f2a15f272",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/from-above/dsc01583",
+        "category": "dexhibitions/germany-2026/from-above",
+        "takenAt": "2026-07-14T11:22:13.000Z",
+        "width": 3394,
+        "height": 2263,
+        "base": "/photos/dexhibitions/germany-2026/from-above/dsc01583",
+        "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYABAAPu1kq04ppaQiMAgBMB2JaQAAYXRhEwil9xhlNLVKIAD+1P7ts1gNMkje8HTmZDInb+nJ/2EcS5U7KcEfOTjGjC16lj2EXC/VKRA+KeXrAAA=",
+        "srcHash": "370a7014fa21f6e9",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/from-above/dsc01585",
+        "category": "dexhibitions/germany-2026/from-above",
+        "takenAt": "2026-07-14T11:22:43.000Z",
+        "width": 3153,
+        "height": 4729,
+        "base": "/photos/dexhibitions/germany-2026/from-above/dsc01585",
+        "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBgCdASoYACQAPtVapE2oJaOiNUwBABqJZQC+DCDMQ2pPM+1tHIdcqS576SLiCtqguQs6FGBftIg1gAD+56clGBn5R6+k7QtHVEWGnyOrDLkobQ1QjMz3TsH2IphH8DnrP/Qn9M5X0LQjEnSkSjgnum/AyXxgTzVyww5nOpCwYKKLuviDps5PXxE0XBrpKzkYARvQoZUfx6j/TAA=",
+        "srcHash": "7d75f03b55952fa5",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/from-above/dsc01586",
+        "category": "dexhibitions/germany-2026/from-above",
+        "takenAt": "2026-07-14T11:22:50.000Z",
+        "width": 3335,
+        "height": 5002,
+        "base": "/photos/dexhibitions/germany-2026/from-above/dsc01586",
+        "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBgCdASoYACQAPt1cqU2opSQiNVgMARAbiWMApd+TgT7oRfyrzQzXz0WUXosrYmkqulPmp4rGJExf+cgA/aDVbWF2bGGNUP1McD1/Pxqqrg2Xqy4NFcHDlA2PDJJ5ClCh9+bA4mjVqeLxFMcVCkkrhdekPILtRDqqzN/ZKm1cNtKsT0gxWdloyqq7vFE+iAdhz5fLZEQpvUoeTe40B4KcZul0tFkn5BP6ufd7saBW7ktbOAA=",
+        "srcHash": "acb10ad6ffed912e",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/from-above/dsc01587",
+        "category": "dexhibitions/germany-2026/from-above",
+        "takenAt": "2026-07-14T11:23:55.000Z",
+        "width": 4891,
+        "height": 3261,
+        "base": "/photos/dexhibitions/germany-2026/from-above/dsc01587",
+        "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JQBOgBHmDb6zclRzSDfMAAPPnVOuOpFL+sDQHK3EGsRfiS3u5P0qzalcGHpMiBQuwcn3kF3l7RypGCXXFUUCmeBZh2LVJPbQOZnQA",
+        "srcHash": "8fcb9ef759cb8079",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/from-above/dsc01589",
+        "category": "dexhibitions/germany-2026/from-above",
+        "takenAt": "2026-07-14T11:24:57.000Z",
+        "width": 1644,
+        "height": 2466,
+        "base": "/photos/dexhibitions/germany-2026/from-above/dsc01589",
+        "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoYACQAPtVYok2oJSMiNUwBABqJQBhmhYLXdBfI+nNHQsVJbw0ByS5Qfp5OVhmOZwAA/up6jwrpXIMQ8W752GeSW2572yE4YbMws5RHZE2wO+eRPbYJ02fdKd5cBwwo11lhH9UkzItHkO0RYKdsTSAAmmqV8rg4YvOsze0AAAA=",
+        "srcHash": "a1a8dec5eecdfd4d",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/from-above/dsc01592",
+        "category": "dexhibitions/germany-2026/from-above",
+        "takenAt": "2026-07-14T11:26:04.000Z",
+        "width": 3092,
+        "height": 4638,
+        "base": "/photos/dexhibitions/germany-2026/from-above/dsc01592",
+        "placeholder": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBgCdASoYACQAPuVep02pJSOiMBqtUSAciWgArDN1Y/QtCuSiptFAn4kjq3pozHEyO6JwqsASQaGrnsawAPk0mZgt4Nw/erj7bcvGb3blUA94JeRrmzsSGHaR/UtuI54Esl4Kd+6LX0ZwvLwIkoCFBzBENEeKDl1w37bG9S2NQ3099tAkU6lIQASFKiGHdSiOdobLTHqXm95+gOe8bCqI37VeXfqP1CuZLj/Acp+fFoDEQz8CVlfED/C/DaICfweO9AAA",
+        "srcHash": "465bf9d7f4afaa0a",
+        "pipelineVersion": 3
+      }
+    ]
+  },
+  {
+    "path": "germany-2026/leute",
+    "title": "Leute",
+    "project": {
+      "key": "germany-2026",
+      "title": "Germany 2026"
+    },
+    "photos": [
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01207",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-13T11:54:51.000Z",
+        "width": 4759,
+        "height": 3173,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01207",
+        "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JQBOgBDqLHH4Je1oT0AD+vH8OVwW8FZYbuYNG3uyAJ/TBnMuSVdhFiCv3cNnQpny7gR8oRWPE7sR4qUBmjk10OGs+IU4I4/A17yYYJwntVfvsYbSE9SAA",
+        "srcHash": "3c7836e991f11682",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01281",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-13T13:12:49.000Z",
+        "width": 4056,
+        "height": 2704,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01281",
+        "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1krU6ppaSiMAgBMB2JZACdACHw122iHwN+wzcAAP7s2oXyPbLUCc08Qbv5oX5/2pHGiEqYjv/5i3De0srtTk83gpMtAYuQe7Qsu7hLzUZiLJYqpiOEp6+uTyj/bfYPJM0tR1UzGC3dEOYAAAA=",
+        "srcHash": "e5e10fc2420bf63e",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01436",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T08:57:32.000Z",
+        "width": 5723,
+        "height": 3815,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01436",
+        "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoYABAAPu1orU6ppiSiMAgBMB2JQBie+EfbAV/HTo2ru0jXwEAA/tsrkisdwyT7iWRg/Evr//aqqO7KDw8J+oP68K7SB6yq4RB5fiGcVap10ZCS1CGpOJwbxEdqpfoXIAAAAA==",
+        "srcHash": "a09a3ec77d098826",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01627",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T12:51:06.000Z",
+        "width": 5419,
+        "height": 3613,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01627",
+        "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwAwCdASoYABAAPu1mqk2ppaQiMAgBMB2JaQAAKemI3RYPpgAA/tp3kVBqa1otHsUwXpJhpu/747FtIvGI83HsMpYdx2F5mG/396t+QI00u/lx9WpMzuz4AAA=",
+        "srcHash": "b167858e486b6004",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01644",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T12:54:38.000Z",
+        "width": 3549,
+        "height": 5323,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01644",
+        "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBQCdASoYACQAPtlcpE2oJaOiOrZoAQAbCWUAuwBQ37dTFhlLZoUyKbYMLm9/dupFxnloAP5QW9Z8NdrPvUE1P8yoOWRrjuV9pi4HdE89+5/H37lfHcAgA9aMXs3TiTeZavTajyDuZM5oaPaoFc3gx77yNUURRPVUZDqTE7+AV8VZoxnxRTAwF3SFAAAA",
+        "srcHash": "1e25177b6c169e49",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01646",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T12:55:19.000Z",
+        "width": 3493,
+        "height": 5240,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01646",
+        "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBACdASoYACQAPt1apE2opSOiOrZoARAbiWkAAD0ObvJYe1xtvHWA3jMNxQAA/vQlG8lNv9v+uUFNXunSJYajf6dmZAbTW2SRj6qfzrvO1noYfKMEYgS6d1/ZxnAAAAA=",
+        "srcHash": "f0e2b73da95fc93b",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01648",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T12:57:25.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01648",
+        "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JaQAAXKzO2LnxSGcVdzAA/uUH+0sui/zAuIvjgKoksPuPN5lyVSvAL/AsEBLOp5j4NftQb+R+rg6uYkqeXjeY1kR6yGMKb668kWZasDBk4y3AAAA=",
+        "srcHash": "4f55a7e845d4d6cf",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01659",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T13:31:43.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01659",
+        "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JaAC2yB50Ou0TaKqQcX8AAP7pVV/XWjkvVAWvdR9LcN1xp4M7Qz6DvxpbsymNj6JRzyMd8qguegSm9WEkGeQQM5bjhqRvZQ6AeN+ume/Gb23Z0xeT7OXDi6wBn5Sj949tdssoWwmh1yhlBlAAAA==",
+        "srcHash": "e2b81977a43d59c8",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01688",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T16:43:18.000Z",
+        "width": 5073,
+        "height": 3382,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01688",
+        "placeholder": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYJn/AVo5iArxIqRlkM0aXgAD8EmU7cqfa3C3UNwp956luYL9t4dHvCJZqiOGf7M3K+shtu345/BU+1ji9qp1kvPzwvcm6LSXUExkKnaujr7nbZ27npn+ZzrgF6F+82AAAAA==",
+        "srcHash": "bcdfb8926ae62c86",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01704",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T16:47:35.000Z",
+        "width": 4548,
+        "height": 3032,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01704",
+        "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYABAAPu1mqk4ppaOiMAgBMB2JQBhSP/wHjqpLPdtqeCiVwAAA/vKgcM/WMPqQ5muSmcQXemvVijKJY7pyCV6O23byjFchHGi3vUAutkWa5LLNJuUNVuSnvIrx5xJtEAZoObaaF6+ex88eW1o8ZAAA",
+        "srcHash": "6df5c46b10d7f780",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01705",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T16:48:15.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01705",
+        "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JQBadAyJl6L/TKLfPEGAA/uuq+ZPmL8U+s7U4vKD4++OYIfEgKVIvO1m0StlO8PKvZlTDL8c4hHEubItVJTC0HF+hzoncPBQY2GzUlHKqAAAA",
+        "srcHash": "6219c49b31cb829a",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01800-2",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T21:13:08.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01800-2",
+        "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwAwCdASoYABAAPu1krU6ppaSiMAgBMB2JQBWAAKi1LTuALgAA/n09hMkJbptOeWTI9Ni8wigidLtCN1CJsC5+RWJuy+O/psgW1CBTduQuJRDedEAmUYG8gYudpr4bk0SVLv5Z37I3rBqqJfl0FwhVlahqvwBOAL+SuiYAAAA=",
+        "srcHash": "eff07c4357b8d071",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01801-2",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T21:13:41.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01801-2",
+        "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQC06BuZGgCLr/UAAP7w3R1cvNqS2PsF2nmKgvbADyBhWGdjyE15UsKEX/FjyLPgXBWtnDNhWdHAStUufZx6XydanOK4oQro/rm7MFxjEoAA",
+        "srcHash": "1d3ebd7b02a6f6a9",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01802-2",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-14T21:13:42.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01802-2",
+        "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JZQCw7BgrdsKqt6+8AP7w3R1cvNqUcdc+mzz9EgpYzQG99nlvWpuHPIaTlYk/RxQ4fJxqYpVvssfbCXR7ytdkT4fF9BG+HcNqFjlTo64pQYAA",
+        "srcHash": "1b09de1bd10bd07e",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc01884",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-15T08:35:49.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc01884",
+        "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JagCdMoACEjsh5/6T+41NWwAA/uWN2lcos4SZFGPlSvWVARYLkzC6klo4o5mZ6kgqiR5+/kkRbvysP+RXenduj9WGUEGlFutJ2XUHDx7fJfsolLF3i1IAEscZjSCgTusyPzf4AAA=",
+        "srcHash": "0fa7bcc08532b3ed",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc02006",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-15T11:54:05.000Z",
+        "width": 6000,
+        "height": 4000,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc02006",
+        "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdMoAA/txCFl+TDqXcAAD+7joV3mXOYwQKgvqieywiM+oJke2C7lig9lg2wTmAmMcKpT9bAdet6Wq1XXEcZgHm8BIgSMUTX4vtHfeY/f4tod/jT2Pp0KIkaYgAAAA=",
+        "srcHash": "78a1519e10572f14",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc02023",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-15T12:04:48.000Z",
+        "width": 2543,
+        "height": 3390,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc02023",
+        "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwBACdASoYACAAPu1kqE2ppaOiMAgBMB2JQBOmW+Bp0tUEjn4ejhEkQeN1QWtSl4gA/tvJsLtLLOjm7v/GYPXUuTV8ULnpFYMkXsirUzinW1LtJQVY1Keg+/2saugW5Q3/iqH0Ot7X92tZthdsM3o+R2QXIRV4+r1+iTFW5XPxynf71nk4y0qnmIEax0kgAAA=",
+        "srcHash": "126f0be9cfff76fc",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/leute/dsc02048-2",
+        "category": "dexhibitions/germany-2026/leute",
+        "takenAt": "2026-07-16T10:28:05.000Z",
+        "width": 5160,
+        "height": 3440,
+        "base": "/photos/dexhibitions/germany-2026/leute/dsc02048-2",
+        "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoYABAAPu1kqk2ppaQiMAgBMB2JZwDG9B6XACzTxBiQVypb1ImAAP7pQyvYBExN72DE9c3nYsyhhXHAnKKwP5NJolfnqeQEkXRzWz21oKkv+nsPgukbaZsKfPaywHK6hcKZHwAA",
+        "srcHash": "257b54be1ed23453",
+        "pipelineVersion": 3
+      }
+    ]
+  },
+  {
+    "path": "germany-2026/love-story",
+    "title": "Love Story",
+    "project": {
+      "key": "germany-2026",
+      "title": "Germany 2026"
+    },
+    "photos": [
+      {
+        "id": "dexhibitions/germany-2026/love-story/dsc01628",
+        "category": "dexhibitions/germany-2026/love-story",
+        "takenAt": "2026-07-14T12:51:50.000Z",
+        "width": 3668,
+        "height": 2445,
+        "base": "/photos/dexhibitions/germany-2026/love-story/dsc01628",
+        "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JQBOgAlEA46ZPAVnI3AAA/s/sicoPAdN8tZr2R2qSKsAWvTiKwJbd7jNn8VbyF5SlAtaIu/rTb9JVVHIgxr5n2RBKz+/egn+mpqLJ6AA=",
+        "srcHash": "d29058decb6903db",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/love-story/dsc01629",
+        "category": "dexhibitions/germany-2026/love-story",
+        "takenAt": "2026-07-14T12:51:53.000Z",
+        "width": 2549,
+        "height": 1699,
+        "base": "/photos/dexhibitions/germany-2026/love-story/dsc01629",
+        "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZACsABakf1LmqOzMFLbuAP51fzxZ3frinODV0x3aUkRaylDqIF0vp/8Gfb9agPtKPkbBMf1FxRI2hjrRYOdYXaQrvpIUm7JY+mHVM4ezLooAAAA=",
+        "srcHash": "6bf2835bc29d4cd1",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/love-story/dsc01631",
+        "category": "dexhibitions/germany-2026/love-story",
+        "takenAt": "2026-07-14T12:52:12.000Z",
+        "width": 2801,
+        "height": 1867,
+        "base": "/photos/dexhibitions/germany-2026/love-story/dsc01631",
+        "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYABAAPu1kqU4ppaOiMAgBMB2JYwC7ACB0Pxqw0DBRP91wAOI2FgFv+hwkBQhKuTW18m1dMZ/MGrix3lspNs/8bSZ38kgPQSB7nseN48wHUYiB2mhSxQhUrDDgAA==",
+        "srcHash": "e62512e218949ab6",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/love-story/dsc01632",
+        "category": "dexhibitions/germany-2026/love-story",
+        "takenAt": "2026-07-14T12:52:12.000Z",
+        "width": 1681,
+        "height": 1121,
+        "base": "/photos/dexhibitions/germany-2026/love-story/dsc01632",
+        "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoYABAAPu1kq04ppaQiMAgBMB2JQAALecr5Dy2di63RAAD+uRqTd0IEb0rW4oJkTuFdoOFwUM0DVzt86ul87LFVHkz3MAXQuCAu/dwuHx812/C223ROHegA",
+        "srcHash": "f69c3c6305d14250",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/love-story/dsc01633",
+        "category": "dexhibitions/germany-2026/love-story",
+        "takenAt": "2026-07-14T12:52:16.000Z",
+        "width": 2099,
+        "height": 1399,
+        "base": "/photos/dexhibitions/germany-2026/love-story/dsc01633",
+        "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JYwC06CHPXcK5Yrig7VIA/sse2PfjfmgssqKPIaWomx+H/vkNlblE/J+S28I0HrLC9NbTXOAg47pI4Z4gsgAA",
+        "srcHash": "f86b70911a2c57f8",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/love-story/dsc01634",
+        "category": "dexhibitions/germany-2026/love-story",
+        "takenAt": "2026-07-14T12:52:19.000Z",
+        "width": 3107,
+        "height": 2071,
+        "base": "/photos/dexhibitions/germany-2026/love-story/dsc01634",
+        "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAAUUe3g3XQ3lwfXY2fAADx1/HCSqgTj/u+nhUf/uaM7SGJ1HTAmtcGQJ3WeDNa+9KrrGbO+g13CuxAAA==",
+        "srcHash": "3a9270f13e393e5f",
+        "pipelineVersion": 3
+      },
+      {
+        "id": "dexhibitions/germany-2026/love-story/dsc01638",
+        "category": "dexhibitions/germany-2026/love-story",
+        "takenAt": "2026-07-14T12:52:33.000Z",
+        "width": 2618,
+        "height": 1745,
+        "base": "/photos/dexhibitions/germany-2026/love-story/dsc01638",
+        "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZAC06CHgAZwffKtXRq0AAP68hSawVpqhmo14QJZN5rglOkZ3XDYfTyKZturN7VWMybJMMyhex6OGvShmSXMFuKLRq39+XV3CGDs0JPQMD79AAAA=",
+        "srcHash": "5927ea4d347e97b2",
+        "pipelineVersion": 3
+      }
+    ]
+  }
+]
