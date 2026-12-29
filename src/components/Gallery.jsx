@@ -13,7 +13,9 @@ if (typeof window !== 'undefined') {
 }
 const SCROLL_SETTLE_MS = 120;
 
-const CAPTION_H = 78; // caption + card bottom spacing, must match CSS
+// caption + card bottom spacing, must match CSS
+const CAPTION_H = 78;
+const SHORT_CAPTION_H = 34;
 
 /**
  * The <source> pair every layer of a card shares. Using the same candidate
@@ -29,7 +31,7 @@ function ThumbSources({ photo }) {
   );
 }
 
-function PhotoCard({ photo, index, place, showCaption, showCategory, onOpen }) {
+function PhotoCard({ photo, index, place, short, showCategory, onOpen }) {
   // The hero fills the first screen, so the first row loads straight away but
   // without jumping ahead of the font and the hero photo.
   const eager = index < 4;
@@ -116,7 +118,13 @@ function PhotoCard({ photo, index, place, showCaption, showCategory, onOpen }) {
           )}
         </div>
       </button>
-      {showCaption && (
+      {short ? (
+        <figcaption className="card-cap card-cap--short">
+          <time className="card-date mono" dateTime={photo.takenAt}>
+            <span>{fmtDate(photo.takenAt)}</span> <span>{fmtTime(photo.takenAt)}</span>
+          </time>
+        </figcaption>
+      ) : (
         <figcaption className="card-cap">
           <div className="card-line">
             <span className="card-idx mono">{String(index + 1).padStart(3, '0')}</span>
@@ -190,8 +198,8 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
     return () => io.disconnect();
   }, [photos, layout.cols]);
 
-  const showCaption = layout.cols > 2;
-  const bottomSpace = showCaption ? CAPTION_H : layout.gap;
+  const short = layout.cols === 2; // phones only have room for the date and time
+  const bottomSpace = short ? SHORT_CAPTION_H : CAPTION_H;
   const placed = useMemo(
     () => placeCards(photos, { ...layout, below: bottomSpace }),
     [photos, layout, bottomSpace]
@@ -237,7 +245,7 @@ export default function Gallery({ photos, allPhotos, cat, setCat, onOpen }) {
               photo={p}
               index={i}
               place={placed.boxes[i]}
-              showCaption={showCaption}
+              short={short}
               showCategory={cat === 'all'}
               onOpen={onOpen}
             />

@@ -511,6 +511,23 @@ a {
 .card-cap {
   padding: 10px 2px 26px;
 }
+.card-cap--short {
+  height: 34px;
+  padding: 6px 0 0;
+  line-height: 1;
+}
+/* One line high: a time that doesn't fit wraps below it, out of sight. */
+.card-cap--short .card-date {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  font-size: min(0.62rem, 14.5cqi); /* only smaller if the date alone won't fit */
+  letter-spacing: 0;
+}
+.card-cap--short .card-date span {
+  display: inline-block;
+  white-space: nowrap;
+}
 .card-line {
   display: flex;
   align-items: baseline;
