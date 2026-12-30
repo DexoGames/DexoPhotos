@@ -89,7 +89,7 @@ function PhotoCard({ photo, index, place, short, showCategory, onOpen }) {
               className="card-base"
               data-photo={photo.id}
               src={thumb(photo)}
-              alt=""
+              alt={`${CATEGORY_LABELS[photo.category]} photo by Dexter Smith`}
               loading={eager ? 'eager' : 'lazy'}
               decoding="async"
             />
